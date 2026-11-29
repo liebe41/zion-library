@@ -33,38 +33,57 @@
       },
     };
   </script>
-  <style>
-    /* 책 표지 카드 입체감(책등) 효과 */
-    .book-cover {
-      position: relative;
-      box-shadow: 0 10px 20px -5px rgba(44, 74, 62, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .book-cover::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 14px;
-      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.18) 35%, rgba(0,0,0,0.06) 70%, transparent 100%);
-      border-top-left-radius: inherit;
-      border-bottom-left-radius: inherit;
-      pointer-events: none;
-    }
-    .book-card:hover .book-cover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 26px -6px rgba(44, 74, 62, 0.22), 0 6px 10px -3px rgba(0, 0, 0, 0.08);
-    }
-    /* 모달 애니메이션 */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .modal-animate {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
-  </style>
+
+<style>
+  .search-box {
+    display: flex;
+    max-width: 560px;
+    margin: 20px auto;
+    border: 2px solid #2d6a4f;
+    border-radius: 50px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .search-box input {
+    flex: 1;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .search-box button {
+    background-color: #2d6a4f;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .search-box button:hover {
+    background-color: #1b4332;
+  }
+</style>
+
+  <script>
+  document.getElementById('bcl-search-form').addEventListener('submit', function(e) {
+    e.preventDefault(); // 기본 새로고침 방지
+    
+    const query = document.getElementById('bcl-search-input').value.trim();
+    if (!query) return;
+
+    // 부천시립도서관 통합검색 주소에 검색어 인코딩하여 연결
+    const searchUrl = 'https://alpasq.bcl.go.kr/search/keyword/' + encodeURIComponent(query);
+    window.open(searchUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+  
+  
 </head>
 <body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-forest">
 
@@ -75,7 +94,31 @@
       <p class="leading-snug">
         <strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다. 휴관 기간 및 제공되는 서비스는 공사일정에 따라 변경될 수 있습니다.
       </p>
-      <img src="closed_notice.jpg">
+      <img src="./img/closed_notice.jpg" style="width: 100%;"><br>
+      휴관 기간 중의 도서관 소식은 이 페이지를 통해 전달할 예정입니다.<br>
+      자관 도서 대출은 11월 30일까지만 가능하십니다.<br>
+      반납예정일이 휴관 기관 중인 자관 도서의 반납예정일은 모두 자동으로 4월 1일로 변경됩니다.<br>
+      상호대차도서의 경우 반납일을 지켜주셔야 합니다.<br>
+      상호대차도서도 반납함을 통해 반납 가능하십니다. 다만 시스템 이전 상황에 따라 상호대차도서의 처리가 멈추는 기간이 발생할 수 있습니다.<br>
+      이 경우는 부천시립도서관 소속의 다른 도서관으로 반납하시면 됩니다.<br>
+      <p>
+      <strong style="color: #d90429;">"시온열린작은도서관"</strong>의 도서는 반드시 
+      <strong style="color: #d90429;">"시온열린작은도서관"</strong>으로 반납해주셔야 합니다.
+      </p>
+      기타 문의 사항은 032-340-0194로 연락주세요.<br><br>
+   
+     
+
+<form id="bcl-search-form" class="search-box">
+  <input 
+    type="text" 
+    id="bcl-search-input" 
+    placeholder="도서명, 저자, 출판사를 입력하세요 (부천시립도서관 통합검색)" 
+    required
+  />
+  <button type="submit">도서 검색</button>
+</form>
+      
     </div>
   </div>
 
