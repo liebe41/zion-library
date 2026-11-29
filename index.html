@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시온열린작은도서관 | 문은 잠시 닫혀도, 독서는 계속됩니다</title>
+  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F3EFEA',
+            forest: {
+              DEFAULT: '#2C4A3E',
+              dark: '#1F362D',
+              light: '#3E6555',
+            },
+            terracotta: {
+              DEFAULT: '#C97A53',
+              dark: '#B06540',
+              light: '#F4E6DE',
+            },
+            charcoal: '#2D2D2D',
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 책 표지 카드 입체감(책등) 효과 */
+    .book-cover {
+      position: relative;
+      box-shadow: 0 10px 20px -5px rgba(44, 74, 62, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.18) 35%, rgba(0,0,0,0.06) 70%, transparent 100%);
+      border-top-left-radius: inherit;
+      border-bottom-left-radius: inherit;
+      pointer-events: none;
+    }
+    .book-card:hover .book-cover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 26px -6px rgba(44, 74, 62, 0.22), 0 6px 10px -3px rgba(0, 0, 0, 0.08);
+    }
+    /* 모달 애니메이션 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-forest">
+
+  <!-- 1. 상단 임시 휴관 긴급 공지 배너 -->
+  <div class="bg-forest text-ivory text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+      <span class="inline-block bg-terracotta text-white text-[11px] font-bold px-2 py-0.5 rounded-full">임시 휴관 안내</span>
+      <p class="leading-snug">
+        <strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다. 온라인 북큐레이션과 비대면 프로그램은 계속됩니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. 스티키 헤더 & 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- 로고 -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-forest text-ivory flex items-center justify-center shadow-sm group-hover:bg-forest-dark transition-colors">
+          <!-- 책 SVG 아이콘 -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-bold tracking-tight text-forest leading-none">시온열린작은도서관</span>
+          <span class="block text-[11px] text-stone-500 mt-0.5">Sion Open Small Library</span>
+        </div>
+      </a>
+
+      <!-- 데스크톱 네비게이션 -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#notices" class="hover:text-forest transition-colors">공지사항</a>
+        <a href="#curation" class="hover:text-forest transition-colors">온라인 북큐레이션</a>
+        <a href="#new-arrivals" class="hover:text-forest transition-colors">신착도서</a>
+        <a href="#librarian-picks" class="hover:text-forest transition-colors">사서 추천도서</a>
+      </nav>
+
+      <!-- 우측 빠른 링크 버튼 -->
+      <div class="hidden md:flex items-center gap-2.5">
+        <a href="https://alpasq.bcl.go.kr/search/keyword/" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 text-xs font-semibold text-forest bg-cream hover:bg-stone-200/80 rounded-xl transition-colors">
+          부천시 도서검색
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbyPAMAQQ6GsCC7R0LrfSgwMeNrM_lMgY_fvjVkIGkkbQsnj5JH4StbgqCL30o38n4E09w/exec" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 text-xs font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-xl shadow-sm transition-colors">
+          희망도서 신청
+        </a>
+      </div>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기"
+              class="md:hidden p-2 rounded-xl text-forest hover:bg-cream transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-stone-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+      <a href="#notices" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-cream">공지사항</a>
+      <a href="#curation" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-cream">온라인 북큐레이션</a>
+      <a href="#new-arrivals" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-cream">신착도서</a>
+      <a href="#librarian-picks" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-cream">사서 추천도서</a>
+      <div class="pt-2 border-t border-stone-200 grid grid-cols-2 gap-2">
+        <a href="https://alpasq.bcl.go.kr/search/keyword/" target="_blank" rel="noopener noreferrer"
+           class="text-center py-2.5 text-xs font-semibold text-forest bg-cream rounded-xl">부천시 도서검색</a>
+        <a href="https://script.google.com/macros/s/AKfycbyPAMAQQ6GsCC7R0LrfSgwMeNrM_lMgY_fvjVkIGkkbQsnj5JH4StbgqCL30o38n4E09w/exec" target="_blank" rel="noopener noreferrer"
+           class="text-center py-2.5 text-xs font-semibold text-white bg-terracotta rounded-xl">희망도서 신청</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. 히어로 섹션 & 부천시 통합 도서검색 -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-cream/70 to-ivory pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+    <!-- 은은한 배경 장식 -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-forest/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-3xl mx-auto text-center">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-forest shadow-sm mb-5">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        시온열린작은도서관 소식통
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-forest tracking-tight leading-tight">
+        문은 잠시 닫혀도,<br class="sm:hidden" /> 독서는 계속됩니다
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-stone-600 max-w-xl mx-auto leading-relaxed">
+        시온열린작은도서관의 최신 공지와 비대면 프로그램, 사서가 엄선한 월별 북큐레이션을 한곳에서 만나보세요.
+      </p>
+
+      <!-- 인터랙티브 도서 검색창 (부천시통합도서관 연동) -->
+      <form id="heroSearchForm" class="mt-8 max-w-xl mx-auto">
+        <div class="flex items-center bg-white rounded-2xl p-1.5 shadow-md border border-stone-200 focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/15 transition-all">
+          <div class="pl-3.5 pr-2 text-stone-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <input id="heroSearchInput" type="text" placeholder="찾으시는 도서명이나 저자를 입력하세요 (부천시 통합검색)"
+                 class="w-full py-2.5 text-sm sm:text-base bg-transparent text-charcoal placeholder:text-stone-400 focus:outline-none" />
+          <button type="submit"
+                  class="shrink-0 px-5 py-2.5 bg-forest hover:bg-forest-dark text-white text-sm font-semibold rounded-xl transition-colors">
+            검색
+          </button>
+        </div>
+        <p id="searchFeedback" class="hidden mt-2 text-xs text-terracotta font-medium">검색하실 도서명이나 저자를 입력해 주세요.</p>
+      </form>
+
+      <!-- 빠른 이동 알약 버튼 -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+        <a href="https://script.google.com/macros/s/AKfycbyPAMAQQ6GsCC7R0LrfSgwMeNrM_lMgY_fvjVkIGkkbQsnj5JH4StbgqCL30o38n4E09w/exec" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-terracotta hover:text-terracotta transition-colors shadow-sm">
+          ✨ 희망도서 신청
+        </a>
+        <a href="https://www.bcl.go.kr/" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 hover:border-forest hover:text-forest transition-colors shadow-sm">
+          🏛️ 부천시립도서관 홈페이지
+        </a>
+        <button type="button" onclick="openNoticeById(1)"
+                class="px-3.5 py-1.5 rounded-full bg-terracotta-light/70 border border-terracotta/20 text-terracotta-dark hover:bg-terracotta-light transition-colors font-medium">
+          📢 임시 휴관 안내 보기
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-24">
+
+    <!-- 4. 공지사항 섹션 -->
+    <section id="notices" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Notice & News</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mt-1">공지사항</h2>
+        </div>
+        <!-- 카테고리 필터 탭 -->
+        <div id="noticeTabs" class="flex flex-wrap gap-1.5">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <ul id="noticeList" class="divide-y divide-stone-100">
+          <!-- JS로 렌더링 -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 온라인 북큐레이션 섹션 -->
+    <section id="curation" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Monthly Curation</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mt-1">온라인 북큐레이션</h2>
+        </div>
+        <!-- 월별 테마 탭 -->
+        <div id="curationTabs" class="flex flex-wrap gap-2">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 선택된 월 테마 배너 및 도서 목록 -->
+      <div id="curationContent" class="bg-cream/60 rounded-3xl p-6 sm:p-8 border border-stone-200/70">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 6. 신착도서 섹션 -->
+    <section id="new-arrivals" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">New Arrivals</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mt-1">신착도서</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-500">새로 들어온 책들을 부천시 통합검색에서 바로 확인해 보세요.</p>
+      </div>
+
+      <div id="newArrivalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 7. 사서 추천도서 섹션 -->
+    <section id="librarian-picks" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Librarian's Picks</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest mt-1">사서 추천도서</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-500">사서가 직접 읽고 고른, 오래 마음에 남는 이야기들</p>
+      </div>
+
+      <div id="librarianPicksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. 푸터 -->
+  <footer class="bg-forest text-ivory/90 pt-12 pb-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
+      <div>
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          시온열린작은도서관
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-ivory/75 leading-relaxed">
+          시온고등학교 별관에 위치한 학교·마을 열린 도서관입니다.<br />
+          학생과 지역 주민 모두가 책으로 소통하는 공간을 만들어 갑니다.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-2">임시 휴관 안내</h4>
+        <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+          • 기간: 2026년 12월 1일 ~ 2027년 3월 31일<br />
+          • 사유: 별관 내진 보강 및 시설 공사<br />
+          • 휴관 중에도 온라인 북큐레이션 및 비대면 프로그램은 정상 운영됩니다.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-white mb-2">바로가기</h4>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-ivory/80">
+          <li>
+            <a href="https://www.bcl.go.kr/" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">
+              부천시립도서관 통합 홈페이지
+            </a>
+          </li>
+          <li>
+            <a href="https://alpasq.bcl.go.kr/search/keyword/" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">
+              부천시 통합 도서검색 (ALPAS)
+            </a>
+          </li>
+          <li>
+            <a href="https://script.google.com/macros/s/AKfycbyPAMAQQ6GsCC7R0LrfSgwMeNrM_lMgY_fvjVkIGkkbQsnj5JH4StbgqCL30o38n4E09w/exec" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">
+              시온열린작은도서관 희망도서 신청
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/60">
+      <p>© 2026 시온열린작은도서관. All rights reserved.</p>
+      <p>본 홈페이지는 이용자 개인정보를 수집하지 않는 안전한 정적 웹사이트입니다.</p>
+    </div>
+  </footer>
+
+  <!-- 공지사항 상세 보기 모달 -->
+  <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="modal-animate bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-100">
+        <div>
+          <span id="modalCategory" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cream text-forest mb-2">카테고리</span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-charcoal leading-snug">공지 제목</h3>
+          <p id="modalDate" class="text-xs text-stone-400 mt-1">2026.11.29</p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="닫기"
+                class="p-2 rounded-xl text-stone-400 hover:text-charcoal hover:bg-stone-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="py-5 text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line overflow-y-auto">
+        공지 내용
+      </div>
+      <div class="pt-4 border-t border-stone-100 flex justify-end">
+        <button id="closeModalFooterBtn" type="button"
+                class="px-5 py-2.5 bg-forest hover:bg-forest-dark text-white text-sm font-semibold rounded-xl transition-colors">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * [관리자용 데이터 영역]
+     * 공지사항이나 도서 목록을 수정/추가할 때는 아래 LIBRARY_DATA 객체만 편집하세요.
+     * =========================================================================
+     */
+    const LIBRARY_DATA = {
+      // 부천시 통합 도서검색 기본 URL
+      searchBaseUrl: 'https://alpasq.bcl.go.kr/search/keyword/',
+
+      // 1. 공지사항 목록 (최신 글이 위로 오도록 작성)
+      notices: [
+        {
+          id: 1,
+          category: '휴관/운영',
+          title: '별관 시설 공사에 따른 임시 휴관 안내 (2026.12.01 ~ 2027.03.31)',
+          date: '2026.11.25',
+          pinned: true,
+          content: `안녕하세요, 시온열린작은도서관입니다.\n\n시온고 별관 내진 보강 및 창호 교체 등 시설 안전 공사로 인해 아래와 같이 임시 휴관을 진행합니다.\n\n• 휴관 기간: 2026년 12월 1일(화) ~ 2027년 3월 31일(수)\n• 도서 대출 및 반납: 휴관 기간 중 관내 대출은 중단되며, 반납 예정 도서는 인근 부천시립도서관 또는 무인반납기를 이용해 주세요.\n• 온라인 서비스: 월별 온라인 북큐레이션, 비대면 독서 특강, 희망도서 신청은 정상 운영됩니다.\n\n더 안전하고 쾌적한 공간으로 다시 찾아뵙겠습니다. 감사합니다.`
+        },
+        {
+          id: 2,
+          category: '프로그램',
+          title: "2027년 1월 온라인 특강 '작심삼일 독서 습관 기르기' 수강생 모집",
+          date: '2026.11.28',
+          pinned: false,
+          content: `새해마다 세우는 독서 목표, 올해는 함께 끝까지 완주해 볼까요?\n\n• 일시: 2027년 1월 중 (매주 화요일, 총 4회)\n• 진행 방식: 네이버웨일온(Whale ON) 실시간 비대면 강의\n• 대상: 청소년 및 지역 주민 누구나\n• 내용: 나에게 맞는 독서 루틴 만들기, 짧은 독서 기록법, 함께 읽는 즐거움\n\n자세한 신청 링크는 12월 중순 본 게시판을 통해 안내될 예정입니다.`
+        },
+        {
+          id: 3,
+          category: '프로그램',
+          title: "겨울방학 온라인 특강 '나니아 연대기 함께 읽기' 참여 안내",
+          date: '2026.11.26',
+          pinned: false,
+          content: `겨울방학을 맞아 판타지 고전 《나니아 연대기》를 함께 읽고 이야기를 나누는 온라인 특강을 준비했습니다.\n\n• 진행 기간: 2027년 1월 ~ 2월 (비대면 온라인 진행)\n• 대상: 초등 고학년 및 중고등학생\n• 주요 활동: 작품 속 상징과 배경 이야기 탐구, 나만의 판타지 세계관 만들기\n\n추운 겨울, 따뜻한 방 안에서 나니아의 세계로 함께 떠나보세요!`
+        },
+        {
+          id: 4,
+          category: '동아리',
+          title: '휴관 기간 중 독서·문화 동아리(와글와글 책수다, 마마하브루타 등) 모임 장소 안내',
+          date: '2026.11.22',
+          pinned: false,
+          content: `별관 공사 기간 중에도 우리 도서관의 소중한 동아리 활동은 계속됩니다.\n\n• 와글와글 책수다 (격주 모임): 인근 공공문화공간 및 북카페 연계 진행\n• 마마하브루타 (월 1회): 외부 모임 공간 대관 진행\n• 수채화 동아리 / 영어 동아리: 동아리별 단톡방으로 확정된 외부 장소 안내 완료\n\n신규 참여를 원하시는 분들은 별도 공지되는 문의처로 연락 주시기 바랍니다.`
+        }
+      ],
+
+      // 2. 월별 온라인 북큐레이션
+      curations: [
+        {
+          key: 'dec',
+          label: '12월 (진행중)',
+          status: 'active',
+          themeTitle: '올 한 해 수고한 나에게, 즐거운 몰입의 시간',
+          themeDesc: '바쁘게 달려온 2026년의 끝자락, 잠시 숨을 고르며 내가 좋아하는 것에 푹 빠져볼 수 있는 네 권의 책을 골랐습니다.',
+          books: [
+            {
+              title: '나의 오타쿠 삶',
+              author: '정해나',
+              blurb: '무언가를 진심으로 좋아해 본 사람이라면 고개를 끄덕이게 되는, 유쾌하고 다정한 몰입의 기록.',
+              bg: 'from-[#F6E6D9] to-[#E8C5B0]',
+              textColor: 'text-[#5A3222]'
+            },
+            {
+              title: '아무튼, SF 게임',
+              author: '김초엽 외',
+              blurb: '현실 너머의 세계를 탐험하는 즐거움. 게임과 SF를 사랑하는 마음을 솔직하게 풀어낸 에세이.',
+              bg: 'from-[#DCE7E4] to-[#B7CEC8]',
+              textColor: 'text-[#1F3A34]'
+            },
+            {
+              title: '제철 행복',
+              author: '김신지',
+              blurb: '계절마다 찾아오는 작고 확실한 기쁨들을 놓치지 않고 챙기는 법을 알려주는 따뜻한 산문.',
+              bg: 'from-[#F5EEDB] to-[#E5D4AA]',
+              textColor: 'text-[#52431E]'
+            },
+            {
+              title: '다정소감',
+              author: '김혼비',
+              blurb: '일상 속 스쳐 지나가는 다정한 순간들을 특유의 재치와 온기로 길어 올린 에세이.',
+              bg: 'from-[#EAE2EA] to-[#D4C2D4]',
+              textColor: 'text-[#442C44]'
+            }
+          ]
+        },
+        {
+          key: 'jan',
+          label: '1월 (예정)',
+          status: 'upcoming',
+          themeTitle: '작심삼일도 열 번이면 한 달! 2027 독서 루틴',
+          themeDesc: '거창한 계획 대신 하루 10분, 가볍게 책장을 넘기며 새해 독서 습관을 만들어 줄 도서들을 준비하고 있습니다.'
+        },
+        {
+          key: 'feb',
+          label: '2월 (예정)',
+          status: 'upcoming',
+          themeTitle: '방구석 세계 여행: 현실을 잠시 잊는 이야기',
+          themeDesc: '추운 겨울, 여권 없이도 낯선 도시와 환상적인 세계로 떠날 수 있는 여행 에세이와 소설을 소개할 예정입니다.'
+        },
+        {
+          key: 'mar',
+          label: '3월 (예정)',
+          status: 'upcoming',
+          themeTitle: '다시 만날 봄: 새로운 시작을 응원해',
+          themeDesc: '새 학기와 도서관 재개관을 기다리며, 설레는 출발선에 선 모든 이들을 응원하는 책들로 찾아옵니다.'
+        }
+      ],
+
+      // 3. 신착도서 목록
+      newArrivals: [
+        {
+          title: '혼모노',
+          author: '성해나',
+          publisher: '창비',
+          category: '한국소설',
+          bg: 'from-[#E5E7EB] to-[#CBD5E1]',
+          textColor: 'text-[#1E293B]'
+        },
+        {
+          title: '절창',
+          author: '구병모',
+          publisher: '문학동네',
+          category: '한국소설',
+          bg: 'from-[#F1E2DD] to-[#DFC0B6]',
+          textColor: 'text-[#542A20]'
+        },
+        {
+          title: '율의 시선',
+          author: '김민서',
+          publisher: '창비',
+          category: '청소년소설',
+          bg: 'from-[#E2ECE9] to-[#C2D8D2]',
+          textColor: 'text-[#1E3A34]'
+        },
+        {
+          title: '시한부',
+          author: '백은별',
+          publisher: '바른북스',
+          category: '청소년소설',
+          bg: 'from-[#ECE8F4] to-[#D4CBE6]',
+          textColor: 'text-[#362954]'
+        }
+      ],
+
+      // 4. 사서 추천도서 목록
+      librarianPicks: [
+        {
+          title: '지구 끝의 온실',
+          author: '김초엽',
+          quote: '폐허가 된 세상에서도 끝내 식물을 가꾸고 서로를 살려내는 사람들의 이야기. 다정함이 결국 세상을 구한다는 믿음을 선물하는 SF입니다.',
+          tags: ['#청소년추천', '#성인추천', '#한국SF'],
+          bg: 'from-[#D7E6DF] to-[#A8C6B9]',
+          textColor: 'text-[#1D3B30]'
+        },
+        {
+          title: '급류',
+          author: '정대건',
+          quote: '거센 물살처럼 휩쓸리는 청춘의 사랑과 성장. 인물들의 감정을 따라가다 보면 어느새 마지막 페이지를 덮고 긴 여운에 잠기게 됩니다.',
+          tags: ['#청춘소설', '#몰입감최고', '#성인추천'],
+          bg: 'from-[#DCE6F2] to-[#B4C9E2]',
+          textColor: 'text-[#1C3352]'
+        },
+        {
+          title: '모순',
+          author: '양귀자',
+          quote: '인생은 탐구하면서 살아가는 것이 아니라, 살아가면서 탐구하는 것. 세대를 넘어 누구나 한 번쯤 밑줄 긋게 되는 스테디셀러입니다.',
+          tags: ['#인생소설', '#스테디셀러', '#독서토론추천'],
+          bg: 'from-[#F5E9DA] to-[#E2C8A9]',
+          textColor: 'text-[#543A1C]'
+        },
+        {
+          title: '파과',
+          author: '구병모',
+          quote: '60대 여성 킬러라는 강렬한 설정 속에 늙어감과 지켜냄의 의미를 섬세하게 담아낸 작품. 단숨에 읽히는 압도적인 서사를 경험해 보세요.',
+          tags: ['#강렬한서사', '#청소년추천', '#한국소설'],
+          bg: 'from-[#EFE0E0] to-[#D8B6B6]',
+          textColor: 'text-[#522222]'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 유틸리티 & 렌더링 로직
+    // =========================================================================
+
+    // 부천시 도서검색 URL 생성
+    function getSearchUrl(keyword) {
+      return `${LIBRARY_DATA.searchBaseUrl}${encodeURIComponent(keyword)}`;
+    }
+
+    // CSS 책 표지 HTML 생성기
+    function createBookCoverHTML(book, sizeClass = 'h-56') {
+      return `
+        <div class="book-cover ${sizeClass} w-full rounded-r-xl rounded-l-sm bg-gradient-to-br ${book.bg} p-5 flex flex-col justify-between select-none">
+          <div class="pl-2">
+            <span class="inline-block w-6 h-0.5 bg-current opacity-40 mb-2 ${book.textColor}"></span>
+            <h4 class="font-bold text-lg leading-snug tracking-tight ${book.textColor} line-clamp-3">${book.title}</h4>
+          </div>
+          <div class="pl-2 flex items-end justify-between">
+            <span class="text-xs font-medium opacity-80 ${book.textColor}">${book.author}</span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest opacity-40 ${book.textColor}">SION</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // 1. 공지사항 렌더링
+    let activeNoticeCategory = '전체';
+    const noticeCategories = ['전체', '휴관/운영', '프로그램', '동아리'];
+
+    function renderNoticeTabs() {
+      const container = document.getElementById('noticeTabs');
+      container.innerHTML = noticeCategories.map(cat => {
+        const isActive = cat === activeNoticeCategory;
+        return `
+          <button type="button" onclick="setNoticeCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+              isActive
+                ? 'bg-forest text-white shadow-sm'
+                : 'bg-white text-stone-600 border border-stone-200 hover:bg-cream'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderNoticeList() {
+      const listEl = document.getElementById('noticeList');
+      const filtered = activeNoticeCategory === '전체'
+        ? LIBRARY_DATA.notices
+        : LIBRARY_DATA.notices.filter(n => n.category === activeNoticeCategory);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="p-8 text-center text-sm text-stone-400">해당 카테고리의 공지사항이 없습니다.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(notice => {
+        const badgeStyle = notice.category === '휴관/운영'
+          ? 'bg-terracotta-light text-terracotta-dark'
+          : notice.category === '프로그램'
+          ? 'bg-emerald-50 text-forest'
+          : 'bg-stone-100 text-stone-600';
+
+        return `
+          <li>
+            <button type="button" onclick="openNoticeById(${notice.id})"
+              class="w-full text-left px-5 py-4 hover:bg-ivory/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${notice.category}
+                </span>
+                <span class="text-sm sm:text-base font-medium text-charcoal group-hover:text-forest truncate">
+                  ${notice.pinned ? '<span class="text-terracotta font-bold mr-1">[필독]</span>' : ''}${notice.title}
+                </span>
+              </div>
+              <span class="shrink-0 text-xs text-stone-400 pl-1 sm:pl-4">${notice.date}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function setNoticeCategory(cat) {
+      activeNoticeCategory = cat;
+      renderNoticeTabs();
+      renderNoticeList();
+    }
+
+    // 공지사항 모달 제어
+    const noticeModal = document.getElementById('noticeModal');
+    function openNoticeById(id) {
+      const notice = LIBRARY_DATA.notices.find(n => n.id === id);
+      if (!notice) return;
+      document.getElementById('modalCategory').textContent = notice.category;
+      document.getElementById('modalTitle').textContent = notice.title;
+      document.getElementById('modalDate').textContent = notice.date;
+      document.getElementById('modalBody').textContent = notice.content;
+      noticeModal.classList.remove('hidden');
+      noticeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNoticeModal() {
+      noticeModal.classList.add('hidden');
+      noticeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeNoticeModal);
+    document.getElementById('closeModalFooterBtn').addEventListener('click', closeNoticeModal);
+    noticeModal.addEventListener('click', (e) => {
+      if (e.target === noticeModal) closeNoticeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !noticeModal.classList.contains('hidden')) closeNoticeModal();
+    });
+
+    // 2. 온라인 북큐레이션 렌더링
+    let activeCurationKey = 'dec';
+
+    function renderCurationTabs() {
+      const container = document.getElementById('curationTabs');
+      container.innerHTML = LIBRARY_DATA.curations.map(item => {
+        const isActive = item.key === activeCurationKey;
+        return `
+          <button type="button" onclick="setCurationMonth('${item.key}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-terracotta text-white shadow-sm'
+                : 'bg-white text-stone-600 border border-stone-200 hover:border-terracotta/50'
+            }">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCurationContent() {
+      const container = document.getElementById('curationContent');
+      const current = LIBRARY_DATA.curations.find(c => c.key === activeCurationKey);
+      if (!current) return;
+
+      if (current.status === 'upcoming') {
+        container.innerHTML = `
+          <div class="py-10 text-center max-w-lg mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-bold text-terracotta mb-3">
+              ${current.label} 테마 미리보기
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-forest">${current.themeTitle}</h3>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">${current.themeDesc}</p>
+            <p class="mt-6 text-xs text-stone-400">해당 월의 추천 도서와 카드뉴스가 곧 공개됩니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="mb-7 pb-6 border-b border-stone-200/80">
+          <span class="inline-block text-xs font-bold text-terracotta mb-1">이달의 테마</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-forest">${current.themeTitle}</h3>
+          <p class="mt-2 text-sm text-stone-600 leading-relaxed">${current.themeDesc}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${current.books.map(book => `
+            <article class="book-card flex flex-col bg-white rounded-2xl p-4 border border-stone-200/70 shadow-sm">
+              ${createBookCoverHTML(book, 'h-48')}
+              <div class="mt-4 flex-1 flex flex-col">
+                <h4 class="font-bold text-base text-charcoal">${book.title}</h4>
+                <p class="text-xs text-stone-500 mt-0.5">${book.author}</p>
+                <p class="mt-2.5 text-xs text-stone-600 leading-relaxed flex-1">${book.blurb}</p>
+                <a href="${getSearchUrl(book.title)}" target="_blank" rel="noopener noreferrer"
+                   class="mt-4 inline-flex items-center justify-center gap-1 w-full py-2 rounded-xl bg-cream hover:bg-forest hover:text-white text-forest text-xs font-semibold transition-colors">
+                  부천시 소장 검색
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setCurationMonth(key) {
+      activeCurationKey = key;
+      renderCurationTabs();
+      renderCurationContent();
+    }
+
+    // 3. 신착도서 렌더링
+    function renderNewArrivals() {
+      const grid = document.getElementById('newArrivalsGrid');
+      grid.innerHTML = LIBRARY_DATA.newArrivals.map(book => `
+        <article class="book-card bg-white rounded-2xl p-4 border border-stone-200/80 shadow-sm flex flex-col">
+          ${createBookCoverHTML(book, 'h-48')}
+          <div class="mt-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-cream text-forest">${book.category}</span>
+              <span class="text-[11px] text-stone-400">${book.publisher}</span>
+            </div>
+            <h3 class="mt-2 font-bold text-base text-charcoal">${book.title}</h3>
+            <p class="text-xs text-stone-500 mt-0.5">${book.author}</p>
+            <a href="${getSearchUrl(book.title)}" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-flex items-center justify-center gap-1 w-full py-2 rounded-xl border border-stone-200 hover:border-forest hover:text-forest text-stone-700 text-xs font-semibold transition-colors">
+              소장 여부 확인
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. 사서 추천도서 렌더링
+    function renderLibrarianPicks() {
+      const grid = document.getElementById('librarianPicksGrid');
+      grid.innerHTML = LIBRARY_DATA.librarianPicks.map(book => `
+        <article class="book-card bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm flex flex-col sm:flex-row gap-5">
+          <div class="w-full sm:w-36 shrink-0">
+            ${createBookCoverHTML(book, 'h-48 sm:h-52')}
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${book.tags.map(tag => `<span class="text-[11px] font-semibold text-terracotta bg-terracotta-light/60 px-2 py-0.5 rounded-full">${tag}</span>`).join('')}
+              </div>
+              <h3 class="text-lg font-bold text-charcoal">${book.title}</h3>
+              <p class="text-xs text-stone-500 mt-0.5">${book.author}</p>
+              <div class="mt-3.5 p-3.5 rounded-2xl bg-ivory border border-stone-100">
+                <span class="block text-[11px] font-bold text-forest mb-1">💬 사서의 한마디</span>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${book.quote}</p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <a href="${getSearchUrl(book.title)}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                부천시 통합검색에서 보기 →
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 히어로 검색창 이벤트
+    document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('heroSearchInput');
+      const feedback = document.getElementById('searchFeedback');
+      const query = input.value.trim();
+
+      if (!query) {
+        feedback.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      feedback.classList.add('hidden');
+      window.open(getSearchUrl(query), '_blank', 'noopener,noreferrer');
+    });
+
+    // 모바일 메뉴 토글
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 초기 렌더링 실행
+    renderNoticeTabs();
+    renderNoticeList();
+    renderCurationTabs();
+    renderCurationContent();
+    renderNewArrivals();
+    renderLibrarianPicks();
+  </script>
+</body>
+</html>
