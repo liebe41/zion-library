@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시온열린작은도서관 | 문은 잠시 닫혀도, 독서는 계속됩니다</title>
+  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F3EFEA',
+            forest: {
+              DEFAULT: '#2C4A3E',
+              dark: '#1F362D',
+              light: '#3E6555',
+            },
+            terracotta: {
+              DEFAULT: '#C97A53',
+              dark: '#B06540',
+              light: '#F4E6DE',
+            },
+            charcoal: '#2D2D2D',
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 책 표지 카드 입체감(책등) 효과 */
+    .book-cover {
+      position: relative;
+      box-shadow: 0 10px 20px -5px rgba(44, 74, 62, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.18) 35%, rgba(0,0,0,0.06) 70%, transparent 100%);
+      border-top-left-radius: inherit;
+      border-bottom-left-radius: inherit;
+      pointer-events: none;
+    }
+    .book-card:hover .book-cover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 26px -6px rgba(44, 74, 62, 0.22), 0 6px 10px -3px rgba(0, 0, 0, 0.08);
+    }
+    /* 모달 애니메이션 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-forest">
+
+  <!-- 1. 상단 임시 휴관 긴급 공지 배너 -->
+  <div class="bg-forest text-ivory text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+      <span class="inline-block bg-terracotta text-white text-[11px] font-bold px-2 py-0.5 rounded-full">임시 휴관 안내</span>
+      <p class="leading-snug">
+        <strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다. 휴관 기간 및 제공되는 서비스는 공사일정에 따라 변경될 수 있습니다.
+      </p>
+      <img src="closed_notice.jpg">
+    </div>
+  </div>
+
+
+</body>
+</html>
