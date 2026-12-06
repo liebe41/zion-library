@@ -455,10 +455,173 @@
     }
 
     /* =========================================================================
-       5. 탭 1: 공지사항 본문 카드 스택
+       5. 탭 1: 공지사항 제목 목록 + 선택된 공지 상세 본문 카드
        ========================================================================= */
-    .notice-stack {
+    .notice-board-section {
+      margin-top: 18px;
+    }
+
+    .notice-board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .notice-board-label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-board-hint {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .notice-list-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .notice-row-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 13px 16px;
+      background-color: #ffffff;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .notice-row-btn:last-child {
+      border-bottom: none;
+    }
+
+    .notice-row-btn:hover {
+      background-color: #f8fafc;
+    }
+
+    .notice-row-btn.active {
+      background-color: #fff5f5;
+      box-shadow: inset 3.5px 0 0 #df5864;
+    }
+
+    @media (min-width: 640px) {
+      .notice-row-btn {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+      }
+    }
+
+    .notice-row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notice-cat-badge {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .notice-pin-badge {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .notice-row-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notice-row-btn.active .notice-row-title {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .notice-row-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .notice-row-date {
+      font-size: 12.5px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice-row-state {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #df5864;
+    }
+
+    /* 선택된 공지 본문 컨테이너 */
+    .notice-detail-wrapper {
       margin-top: 16px;
+    }
+
+    .notice-detail-header {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .notice-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .notice-detail-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .notice-detail-stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1034,8 +1197,16 @@
           </div>
         </div>
 
-        <!-- notices.js 내용이 자동으로 표시되는 영역 -->
-        <div id="notice-stack" class="notice-stack"></div>
+        <!-- 공지사항 제목 목록 + 선택된 본문 보기 -->
+        <div class="notice-board-section">
+          <div class="notice-board-header">
+            <span class="notice-board-label">📋 공지사항 목록 <span id="notice-total-count" style="color:#df5864;"></span></span>
+            <span class="notice-board-hint">제목을 누르면 아래에 내용이 표시됩니다</span>
+          </div>
+          <div id="notice-list-box" class="notice-list-box" role="list"></div>
+        </div>
+
+        <div id="notice-detail-view" class="notice-detail-wrapper"></div>
       </section>
 
       <!-- =================================================================== -->
@@ -1193,6 +1364,7 @@
   <script>
     let currentCategory = 'all';
     let currentSpecialCategory = 'all';
+    let activeNoticeIndex = 0;
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1203,63 +1375,80 @@
         .replace(/'/g, '&#39;');
     }
 
+    function selectNotice(idx, scrollToDetail) {
+      if (typeof NOTICES === 'undefined' || !NOTICES.length) return;
+      if (idx < 0 || idx >= NOTICES.length) idx = 0;
+      activeNoticeIndex = idx;
+      renderNotices();
+
+      if (scrollToDetail) {
+        const detailEl = document.getElementById('notice-detail-view');
+        if (detailEl) {
+          const rect = detailEl.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.75) {
+            detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+    }
+
     function renderNotices() {
-      const container = document.getElementById('notice-stack');
-      if (!container || typeof NOTICES === 'undefined') return;
+      const listBox = document.getElementById('notice-list-box');
+      const detailView = document.getElementById('notice-detail-view');
+      const countSpan = document.getElementById('notice-total-count');
+      if (!listBox || !detailView || typeof NOTICES === 'undefined' || !NOTICES.length) return;
 
-      container.innerHTML = NOTICES.map(function (item) {
-        if (item.type === 'poster') {
-          return (
-            '<div class="notice-poster-wrap">' +
-              '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || '') + '" class="notice-poster-img" />' +
-            '</div>'
-          );
-        }
+      if (countSpan) {
+        countSpan.textContent = '(' + NOTICES.length + ')';
+      }
 
-        if (item.type === 'warning') {
-          return (
-            '<article class="warning-card" role="alert">' +
-              '<h3 class="warning-card-title">' + escapeHtml(item.title) + '</h3>' +
-              '<p class="warning-card-text">' + item.text + '</p>' +
-              (item.note ? '<span class="warning-note">' + escapeHtml(item.note) + '</span>' : '') +
-            '</article>'
-          );
-        }
-
+      listBox.innerHTML = NOTICES.map(function (item, idx) {
+        const isActive = idx === activeNoticeIndex;
+        const catBadge = item.category
+          ? '<span class="notice-cat-badge">' + escapeHtml(item.category) + '</span>'
+          : '';
+        const pinBadge = item.pinned
+          ? '<span class="notice-pin-badge">필독</span>'
+          : '';
         const dateHtml = item.date
-          ? '<span style="margin-left:auto; font-size:12.5px; font-weight:500; color:#64748b;">' + escapeHtml(item.date) + '</span>'
+          ? '<span class="notice-row-date">' + escapeHtml(item.date) + '</span>'
           : '';
-
-        const listHtml = Array.isArray(item.items) && item.items.length > 0
-          ? '<ul class="notice-list">' + item.items.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>'
-          : '';
-
-        const bodyHtml = item.body
-          ? '<p class="contact-desc">' + item.body + '</p>'
-          : '';
-
-        const buttonsHtml = Array.isArray(item.buttons) && item.buttons.length > 0
-          ? '<div class="contact-buttons">' + item.buttons.map(function (btn) {
-              const cls = btn.style === 'primary' ? 'btn-contact-primary' : 'btn-contact-secondary';
-              if (btn.href) {
-                return '<a href="' + escapeHtml(btn.href) + '" target="_blank" rel="noopener noreferrer" class="' + cls + '">' + escapeHtml(btn.label) + '</a>';
-              }
-              if (btn.tab) {
-                return '<button type="button" class="' + cls + '" onclick="activateTab(\'' + escapeHtml(btn.tab) + '\')">' + escapeHtml(btn.label) + '</button>';
-              }
-              return '';
-            }).join('') + '</div>'
+        const stateHtml = isActive
+          ? '<span class="notice-row-state">● 열람중</span>'
           : '';
 
         return (
-          '<article class="notice-card">' +
-            '<h3 class="notice-card-title">' + escapeHtml(item.title) + dateHtml + '</h3>' +
-            listHtml +
-            bodyHtml +
-            buttonsHtml +
-          '</article>'
+          '<button type="button" role="listitem" class="notice-row-btn' + (isActive ? ' active' : '') + '" onclick="selectNotice(' + idx + ', true)">' +
+            '<div class="notice-row-left">' +
+              catBadge +
+              pinBadge +
+              '<span class="notice-row-title">' + escapeHtml(item.title) + '</span>' +
+            '</div>' +
+            '<div class="notice-row-right">' +
+              stateHtml +
+              dateHtml +
+            '</div>' +
+          '</button>'
         );
       }).join('');
+
+      const current = NOTICES[activeNoticeIndex] || NOTICES[0];
+      const detailCat = current.category
+        ? '<span class="notice-cat-badge">' + escapeHtml(current.category) + '</span>'
+        : '';
+      const detailPin = current.pinned
+        ? '<span class="notice-pin-badge">필독</span>'
+        : '';
+      const detailDate = current.date
+        ? '<span class="notice-row-date">' + escapeHtml(current.date) + '</span>'
+        : '';
+
+      detailView.innerHTML =
+        '<div class="notice-detail-header">' +
+          '<div class="notice-detail-meta">' + detailCat + detailPin + detailDate + '</div>' +
+          '<h3 class="notice-detail-title">' + escapeHtml(current.title) + '</h3>' +
+        '</div>' +
+        (current.content || '');
     }
 
     function getLibrarySearchUrl(item) {
