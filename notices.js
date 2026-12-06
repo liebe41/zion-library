@@ -1,66 +1,94 @@
 /**
  * =========================================================================
  *  [새 공지사항 추가 방법]
- *  아래 NOTICES 목록의 맨 윗줄( [ 바로 아래 )에 아래 덩어리를 복사해서 붙여넣으세요.
+ *  아래 NOTICES 배열의 맨 위( [ 바로 다음 줄 )에 아래 형식을 복사해 넣으세요.
+ *  맨 위에 넣은 공지가 목록 최상단에 표시되며, 탭 접속 시 기본으로 열립니다.
  *
  *  {
- *    type: "card",
+ *    category: "프로그램",
+ *    pinned: false,
  *    date: "2026.12.10",
- *    title: "📌 새 공지 제목을 입력하세요",
- *    items: [
- *      "일반 안내 문장입니다.",
- *      "<strong>진하게 강조할 문장</strong>입니다.",
- *      "<strong style='color:#dc2626;'>빨간색으로 강조할 단어</strong>도 넣을 수 있습니다."
- *    ]
+ *    title: "새 공지 제목을 입력하세요",
+ *    content: `
+ *      <div class="notice-card">
+ *        <h3 class="notice-card-title">📌 새 공지 제목을 입력하세요</h3>
+ *        <ul class="notice-list">
+ *          <li>일반 안내 문장입니다.</li>
+ *          <li><strong>진하게 강조할 문장</strong>입니다.</li>
+ *          <li><strong style="color:#dc2626;">빨간색으로 강조할 단어</strong>도 넣을 수 있습니다.</li>
+ *        </ul>
+ *      </div>
+ *    `
  *  },
  * =========================================================================
  */
 
 const NOTICES = [
   {
-    type: "card",
-    title: "📢 임시 휴관 안내",
-    items: [
-      "<strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다.",
-      "휴관 기간 및 제공되는 서비스는 공사일정에 따라 변경될 수 있습니다."
-    ]
-  },
-  {
-    type: "card",
-    title: "📚 대출 및 반납 일정 안내",
-    items: [
-      "자관 도서 대출과 열람실 사용은 중지됩니다.",
-      "반납함 사용 및 직접 반납 모두 가능합니다.",
-      "상호대차도서의 반납과 대출은 휴관 중에도 가능합니다.",
-      "현재는 공사 준비기간으로 도서관(별관2층)으로 찾아오시면 됩니다. 실제 공사가 시작되면 별관 출입이 금지되며, 이용자분들의 편의를 고려하여 본관 1층에 임시 데스크를 마련할 예정입니다."
-    ]
-  },
-  {
-    type: "poster",
-    src: "./img/closed_notice.jpg",
-    alt: "시온열린작은도서관 임시 휴관 안내"
-  },
-  {
-    type: "warning",
-    title: "⚠️ 반납 시 필수 유의사항",
-    text: "\"시온열린작은도서관\"의 도서는 반드시 \"시온열린작은도서관\"으로 반납해주셔야 합니다.",
-    note: "타관 반납 불가"
-  },
-  {
-    type: "card",
-    title: "📞 문의 및 도서 검색",
-    body: "기타 문의 사항은 <strong>032-340-0194</strong>로 연락주세요.",
-    buttons: [
-      {
-        label: "🔍 부천시립도서관 도서 검색 ↗",
-        href: "https://alpasq.bcl.go.kr/search/keyword/",
-        style: "primary"
-      },
-      {
-        label: "❄️ 12월 북큐레이션 바로가기",
-        tab: "december",
-        style: "secondary"
-      }
-    ]
+    category: "휴관/운영",
+    pinned: true,
+    date: "2026.12.01",
+    title: "별관 시설 공사에 따른 임시 휴관 및 대출·반납 안내",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <h3 class="notice-card-title">📢 임시 휴관 안내</h3>
+          <ul class="notice-list">
+            <li><strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다.</li>
+            <li>휴관 기간 및 제공되는 서비스는 공사일정에 따라 변경될 수 있습니다.</li>
+          </ul>
+        </article>
+
+        <article class="notice-card">
+          <h3 class="notice-card-title">📚 대출 및 반납 일정 안내</h3>
+          <ul class="notice-list">
+            <li>자관 도서 대출과 열람실 사용은 중지됩니다.</li>
+            <li>반납함 사용 및 직접 반납 모두 가능합니다.</li>
+            <li>상호대차도서의 반납과 대출은 휴관 중에도 가능합니다.</li>
+            <li>현재는 공사 준비기간으로 도서관(별관2층)으로 찾아오시면 됩니다. 실제 공사가 시작되면 별관 출입이 금지되며, 이용자분들의 편의를 고려하여 본관 1층에 임시 데스크를 마련할 예정입니다.</li>
+          </ul>
+        </article>
+
+        <div class="notice-poster-wrap">
+          <img
+            src="./img/closed_notice.jpg"
+            alt="시온열린작은도서관 임시 휴관 안내"
+            class="notice-poster-img"
+          />
+        </div>
+
+        <article class="warning-card" role="alert">
+          <h3 class="warning-card-title">⚠️ 반납 시 필수 유의사항</h3>
+          <p class="warning-card-text">
+            "시온열린작은도서관"의 도서는 반드시 "시온열린작은도서관"으로 반납해주셔야 합니다.
+          </p>
+          <span class="warning-note">타관 반납 불가</span>
+        </article>
+
+        <article class="notice-card">
+          <h3 class="notice-card-title">📞 문의 및 도서 검색</h3>
+          <p class="contact-desc">
+            기타 문의 사항은 <strong>032-340-0194</strong>로 연락주세요.
+          </p>
+          <div class="contact-buttons">
+            <a
+              href="https://alpasq.bcl.go.kr/search/keyword/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contact-primary"
+            >
+              🔍 부천시립도서관 도서 검색 ↗
+            </a>
+            <button
+              type="button"
+              class="btn-contact-secondary"
+              onclick="activateTab('december')"
+            >
+              ❄️ 12월 북큐레이션 바로가기
+            </button>
+          </div>
+        </article>
+      </div>
+    `
   }
 ];
