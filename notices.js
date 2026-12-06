@@ -37,7 +37,7 @@ const NOTICES = [
             <li><strong>2026.12.01 ~ 2027.03.31</strong> 별관 시설 공사로 임시 휴관합니다.</li>
             <li>휴관 기간 및 제공되는 서비스는 공사일정에 따라 변경될 수 있습니다.</li>
           </ul>
-          <br><br><br>
+          <br>
           <h3 class="notice-card-title">📚 대출 및 반납 일정 안내</h3>
           <ul class="notice-list">
             <li>자관 도서 대출과 열람실 사용은 중지됩니다.</li>
@@ -45,7 +45,7 @@ const NOTICES = [
             <li>상호대차도서의 반납과 대출은 휴관 중에도 가능합니다.</li>
             <li>현재는 공사 준비기간으로 도서관(별관2층)으로 찾아오시면 됩니다. 실제 공사가 시작되면 별관 출입이 금지되며, 이용자분들의 편의를 고려하여 본관 1층에 임시 데스크를 마련할 예정입니다.</li>
           </ul>
-           <br><br><br>
+           <br>
           <h3 class="warning-card-title">⚠️ 반납 시 필수 유의사항</h3>
           <p class="warning-card-text">
             "시온열린작은도서관"의 도서는 반드시 "시온열린작은도서관"으로 반납해주셔야 합니다.
@@ -72,9 +72,10 @@ const NOTICES = [
             >
               ❄️ 12월 북큐레이션 바로가기
             </button>
-            <br><br>
+            
           </div>
         <div class="notice-poster-wrap">
+        <br><br>
           <img
             src="./img/closed_notice.jpg"
             alt="시온열린작은도서관 임시 휴관 안내"
