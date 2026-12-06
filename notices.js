@@ -51,8 +51,6 @@ const NOTICES = [
             "시온열린작은도서관"의 도서는 반드시 "시온열린작은도서관"으로 반납해주셔야 합니다.
           </p>
           <span class="warning-note">타관 반납 불가</span>
-
-          <h3 class="notice-card-title">📞 문의 및 도서 검색</h3>
           <p class="contact-desc">
             기타 문의 사항은 <strong>032-340-0194</strong>로 연락주세요.
           </p>
@@ -70,12 +68,11 @@ const NOTICES = [
               class="btn-contact-secondary"
               onclick="activateTab('december')"
             >
-              ❄️ 12월 북큐레이션 바로가기
+              ❄️ 12월 북큐레이션 바로가기<br>
             </button>
             
           </div>
         <div class="notice-poster-wrap">
-        <br><br>
           <img
             src="./img/closed_notice.jpg"
             alt="시온열린작은도서관 임시 휴관 안내"
