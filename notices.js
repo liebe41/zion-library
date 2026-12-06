@@ -1,8 +1,7 @@
 /**
  * =========================================================================
  *  [새 공지사항 추가 방법]
- *  아래 NOTICES 배열의 맨 위( [ 바로 다음 줄 )에 아래 형식을 복사해 넣으세요.
- *  맨 위에 넣은 공지가 목록 최상단에 표시되며, 탭 접속 시 기본으로 열립니다.
+ *  필독 공지 아래(또는 NOTICES 맨 위)에 아래 형식의 덩어리를 복사해 넣으세요.
  *
  *  {
  *    category: "프로그램",
@@ -10,13 +9,14 @@
  *    date: "2026.12.10",
  *    title: "새 공지 제목을 입력하세요",
  *    content: `
- *      <div class="notice-card">
- *        <h3 class="notice-card-title">📌 새 공지 제목을 입력하세요</h3>
- *        <ul class="notice-list">
- *          <li>일반 안내 문장입니다.</li>
- *          <li><strong>진하게 강조할 문장</strong>입니다.</li>
- *          <li><strong style="color:#dc2626;">빨간색으로 강조할 단어</strong>도 넣을 수 있습니다.</li>
- *        </ul>
+ *      <div class="notice-detail-stack">
+ *        <article class="notice-card">
+ *          <ul class="notice-list">
+ *            <li>일반 안내 문장입니다.</li>
+ *            <li><strong>진하게 강조할 문장</strong>입니다.</li>
+ *            <li><strong style="color:#dc2626;">빨간색으로 강조할 단어</strong>도 넣을 수 있습니다.</li>
+ *          </ul>
+ *        </article>
  *      </div>
  *    `
  *  },
@@ -87,6 +87,29 @@ const NOTICES = [
               ❄️ 12월 북큐레이션 바로가기
             </button>
           </div>
+        </article>
+      </div>
+    `
+  },
+  {
+    category: "프로그램",
+    pinned: false,
+    date: "2026.12.06",
+    title: "겨울방학 온라인 특강 '나니아 연대기 함께 읽기' 참여 안내",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 14px; word-break: keep-all;">
+            겨울방학을 맞아 판타지 고전 《나니아 연대기》를 함께 읽고 이야기를 나누는 온라인 특강을 준비했습니다.
+          </p>
+          <ul class="notice-list">
+            <li><strong>진행 기간:</strong> 2027년 1월 ~ 2월 (비대면 온라인 진행)</li>
+            <li><strong>대상:</strong> 초등 고학년 및 중고등학생</li>
+            <li><strong>주요 활동:</strong> 작품 속 상징과 배경 이야기 탐구, 나만의 판타지 세계관 만들기</li>
+          </ul>
+          <p style="margin: 14px 0 0; font-weight: 600; color: #0f172a; word-break: keep-all;">
+            추운 겨울, 따뜻한 방 안에서 나니아의 세계로 함께 떠나보세요!
+          </p>
         </article>
       </div>
     `
