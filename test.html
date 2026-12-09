@@ -1392,6 +1392,23 @@
       }
     }
 
+    function formatNoticeDate(dateVal) {
+      if (!dateVal) return '';
+      if (String(dateVal).trim().toLowerCase() === 'auto') {
+        const parts = new Intl.DateTimeFormat('ko-KR', {
+          timeZone: 'Asia/Seoul',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const y = parts.find(function (p) { return p.type === 'year'; }).value;
+        const m = parts.find(function (p) { return p.type === 'month'; }).value;
+        const d = parts.find(function (p) { return p.type === 'day'; }).value;
+        return y + '.' + m + '.' + d;
+      }
+      return String(dateVal);
+    }
+    
     function renderNotices() {
       const listBox = document.getElementById('notice-list-box');
       const detailView = document.getElementById('notice-detail-view');
@@ -1411,7 +1428,7 @@
           ? '<span class="notice-pin-badge">필독</span>'
           : '';
         const dateHtml = item.date
-          ? '<span class="notice-row-date">' + escapeHtml(item.date) + '</span>'
+          ? '<span class="notice-row-date">' + escapeHtml(formatNoticeDate(item.date)) + '</span>'
           : '';
         const stateHtml = isActive
           ? '<span class="notice-row-state">● 열람중</span>'
@@ -1440,7 +1457,7 @@
         ? '<span class="notice-pin-badge">필독</span>'
         : '';
       const detailDate = current.date
-        ? '<span class="notice-row-date">' + escapeHtml(current.date) + '</span>'
+        ? '<span class="notice-row-date">' + escapeHtml(formatNoticeDate(current.date)) + '</span>'
         : '';
 
       detailView.innerHTML =
