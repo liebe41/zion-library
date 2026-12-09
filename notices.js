@@ -84,24 +84,32 @@ const NOTICES = [
     `
   },
   {
-    category: "프로그램",
+    category: "이벤트",
     pinned: false,
-    date: "2026.12.06",
-    title: "겨울방학 온라인 특강 '나니아 연대기 함께 읽기' 참여 안내",
+    date: "auto",
+    title: "[부천시도서관] 연말 연체풀고 바로대출",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
           <p style="margin: 0 0 14px; word-break: keep-all;">
-            겨울방학을 맞아 판타지 고전 《나니아 연대기》를 함께 읽고 이야기를 나누는 온라인 특강을 준비했습니다.
+            12월 한달간 부천시 도서관에서 연체를 풀어주는 행사를 하고 있습니다.<br>
+            저희 도서관은 현재 휴관중이라 자관 도서 대출은 되지 않지만 <br>
+            상호대차로 타관도서 대출 및 반납은 가능하십니다.<br>
+            집에서 잠자고 있는 연체도서들을 반납해주시면 바로 대출중지가 해제되오니<br> 
+            꼭! 이 기회에 반납하시고 2027년 독서 계획도 세워보아요!
           </p>
           <ul class="notice-list">
-            <li><strong>진행 기간:</strong> 2027년 1월 ~ 2월 (비대면 온라인 진행)</li>
-            <li><strong>대상:</strong> 초등 고학년 및 중고등학생</li>
-            <li><strong>주요 활동:</strong> 작품 속 상징과 배경 이야기 탐구, 나만의 판타지 세계관 만들기</li>
+            <li><strong>대상:</strong> 시립도서관 및 공립작은도서관</li>
+            <li><strong>기간:</strong> 12. 1. ~ 12. 31.</li>
+            <li><strong>내용:</strong> 연체중인 도서 반납하고 바로대출, 대출중지 회원도 바로 대출</li>
           </ul>
-          <p style="margin: 14px 0 0; font-weight: 600; color: #0f172a; word-break: keep-all;">
-            추운 겨울, 따뜻한 방 안에서 나니아의 세계로 함께 떠나보세요!
-          </p>
+          <div class="notice-poster-wrap">
+          <img
+            src="./img/2026_1209_event.jpg"
+            alt="2026 연말_연체풀고 바로대출"
+            class="notice-poster-img"
+          />
+        </div>
         </article>
       </div>
     `
