@@ -25,6 +25,34 @@
 
 const NOTICES = [
   {
+    category: "동아리",
+    pinned: false,
+    date: "auto",
+    title: "독서동아리 모집 및 1~3월 선정도서 안내",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 14px; word-break: keep-all;">
+            시온열린작은도서관의 독서동아리 회원을 모집합니다.<br>
+            매월 2,4째주 화요일 정해진 책을 함께 읽고 만나 <br>
+            즐거운 대화를 나누는 동아리입니다.<br>
+            1~3월에 진행할 책은 아래 이미지를 참고해주세요.<br> 
+            휴관중 활동 장소는 변동이 있으므로 문의 주세요.<br>
+            재개관 후에는 모둠학습실에서 진행됩니다.<br>
+          </p>
+
+          <div class="notice-poster-wrap">
+          <img
+            src="./img/bookclub_1_3.jpg"
+            alt="독서동아리 모집 및 1~3월 선정도서 안내"
+            class="notice-poster-img"
+          />
+        </div>
+        </article>
+      </div>
+    `
+  },
+  {
     category: "이벤트",
     pinned: false,
     date: "auto",
