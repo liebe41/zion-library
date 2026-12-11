@@ -28,7 +28,7 @@ const NOTICES = [
     category: "알림",
     pinned: true,
     date: "auto",
-    title: "별관 공사에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
+    title: "휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
@@ -40,9 +40,9 @@ const NOTICES = [
           <li><strong>임시 운영 위치:</strong> 본관 1층 미래성장소 (1층으로 바로 가는 현관 이용)</li>
           <li><strong>이용 가능 서비스:</strong> 우리 도서 반납, 상호대차 대출·반납, 독서 문화 프로그램 참여 등</li> 
           </ui>    
-          문의: 032-340-0194 (12/11~12/15 전화망 이전으로 통화가 안될 수 있습니다.)<br>
-          공사 기간 동안 이용에 불편을 드려 죄송하며, 너른 양해 부탁드립니다.<br>
-          감사합니다.<br><br>
+      문의: 032-340-0194 (12/11~12/15 전화망 이전으로 통화가 안될 수 있습니다.)<br>
+      공사 기간 동안 이용에 불편을 드려 죄송하며, 너른 양해 부탁드립니다.<br>
+      감사합니다.<br>
           </p>
 
           <div class="notice-poster-wrap">
