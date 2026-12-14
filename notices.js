@@ -28,7 +28,7 @@ const NOTICES = [
     category: "알림",
     pinned: true,
     date: "auto",
-    title: "휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
+    title: "(12.16 수정됨)휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
@@ -37,7 +37,9 @@ const NOTICES = [
           휴관 중 본관 1층 '미래성장소'에서 임시 도서관을 운영합니다.<br>
           방문 시 아래 내용과 첨부된 약도를 참고해 주시기 바랍니다.<br>
           <ul class="notice-list">
-          <li><strong>임시 운영 위치:</strong> 본관 1층 미래성장소 (1층으로 바로 가는 현관 이용)</li>
+          <li><strong>임시 운영 위치:</strong> 본관 1층 미래성장소 </li>
+          <li><strong>출입구 안내 (필독): 이번 주(12/14~12/18)는 학생 시험 기간으로 '1층으로 바로 가는 현관' 이용이 불가합니다.<br>
+          중앙현관</strong>으로 들어오신 후, 계단을 이용해 한 층 아래(1층)로 내려오시기 바랍니다.</li>
           <li><strong>이용 가능 서비스:</strong> 우리 도서 반납, 상호대차 대출·반납, 독서 문화 프로그램 참여 등</li> 
           </ui>    
       문의: 032-340-0194<br>
@@ -47,7 +49,7 @@ const NOTICES = [
 
           <div class="notice-poster-wrap">
           <img
-            src="./img/move_lib.png"
+            src="./img/move2_lib.png"
             alt="임시 도서관(본관 1층 미래성장소) 운영 안내"
             class="notice-poster-img"
           />
