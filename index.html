@@ -121,77 +121,83 @@
     /* =========================================================================
        3. 상단 3단 물리적 폴더 인덱스 탭 (.folder-tabs-row)
        ========================================================================= */
-    .folder-tabs-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      padding-left: 20px;
-      padding-right: 20px;
-      position: relative;
-      z-index: 10;
-    }
+   .folder-tabs-row {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding-left: 10px;
+  padding-right: 10px;
+  position: relative;
+  z-index: 10;
+}
 
-    @media (min-width: 640px) {
-      .folder-tabs-row {
-        gap: 6px;
-        padding-left: 28px;
-        padding-right: 28px;
-      }
-    }
+@media (min-width: 640px) {
+  .folder-tabs-row {
+    align-items: flex-end;
+    gap: 6px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
 
-    .folder-tab {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 500;
-      line-height: 1.2;
-      padding: 8px 9px;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      border-bottom: none;
-      background-color: #e4ebf2;
-      color: #475569;
-      margin-bottom: 0;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
+.folder-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 3px;
+  white-space: normal;
+  word-break: keep-all;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 8px 5px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: none;
+  background-color: #e4ebf2;
+  color: #475569;
+  margin-bottom: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
 
-    .folder-tab:hover {
-      background-color: #d8e2ec;
-      color: #1e293b;
-    }
+.folder-tab:hover {
+  background-color: #d8e2ec;
+  color: #1e293b;
+}
 
-    .folder-tab.active {
-      background-color: #ffffff;
-      color: #0f172a;
-      font-weight: 700;
-      border: 1.5px solid #cbd5e1;
-      border-bottom: 2px solid #ffffff;
-      margin-bottom: -1.5px;
-      position: relative;
-      z-index: 10;
-      padding-top: 9.5px;
-      padding-bottom: 9.5px;
-    }
+.folder-tab.active {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: 2px solid #ffffff;
+  margin-bottom: -1.5px;
+  position: relative;
+  z-index: 10;
+  padding-top: 9.5px;
+  padding-bottom: 9.5px;
+}
 
-    @media (min-width: 640px) {
-      .folder-tab {
-        font-size: 14px;
-        padding: 11px 18px;
-        gap: 6px;
-        border-top-left-radius: 14px;
-        border-top-right-radius: 14px;
-      }
+@media (min-width: 640px) {
+  .folder-tab {
+    flex: none;
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 11px 16px;
+    gap: 6px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+  }
 
-      .folder-tab.active {
-        padding-top: 12.5px;
-        padding-bottom: 12.5px;
-      }
-    }
+  .folder-tab.active {
+    padding-top: 12.5px;
+    padding-bottom: 12.5px;
+  }
+}
 
     /* 메인 폴더 본문 카드 */
     .folder-panel {
@@ -325,6 +331,35 @@
       z-index: 1;
     }
 
+    /* 배너 4: 임시도서관 오는 법 (포레스트 그린) */
+.banner-map {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
+}
+
+.banner-map::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -30px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(216, 243, 220, 0.32) 0%, rgba(216, 243, 220, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.banner-map::after {
+  content: '';
+  position: absolute;
+  bottom: -75px;
+  left: -35px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(16, 61, 44, 0.35) 0%, rgba(16, 61, 44, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+    
     /* 배너 우측 인라인 SVG 일러스트 */
     .hero-art {
       position: absolute;
@@ -1151,6 +1186,16 @@
       >
         🕯️ 추모 특별전
       </button>
+      <button
+  type="button"
+  role="tab"
+  aria-selected="false"
+  id="map"
+  class="folder-tab"
+  onclick="activateTab('map')"
+>
+  📍 임시도서관 오는 법
+</button>
     </nav>
 
     <!-- 메인 폴더 본문 카드 -->
@@ -1353,6 +1398,87 @@
 
         <div id="special-books-container" class="books-list"></div>
       </section>
+      <!-- =================================================================== -->
+<!--  TAB 4: 📍 임시도서관 오는 법                                        -->
+<!-- =================================================================== -->
+<section id="panel-map" role="tabpanel" class="tab-panel">
+  <div class="hero-banner banner-map">
+    <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M44 156L84 140L136 158L176 142V66L136 82L84 64L44 80V156Z" fill="#D8F3DC" fill-opacity="0.14" stroke="#D8F3DC" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="84" y1="64" x2="84" y2="140" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
+      <line x1="136" y1="82" x2="136" y2="158" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
+      <path d="M62 126C78 122 92 104 110 104C126 104 134 118 156 112" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
+      <path d="M110 46C95.6406 46 84 57.6406 84 72C84 90.5 110 116 110 116C110 116 136 90.5 136 72C136 57.6406 124.359 46 110 46Z" fill="#FEF08A" fill-opacity="0.24" stroke="#FEF08A" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="110" cy="72" r="9" fill="#FEF08A" fill-opacity="0.85"/>
+      <path d="M174 42L176 47L181 49L176 51L174 56L172 51L167 49L172 47L174 42Z" fill="#D8F3DC" fill-opacity="0.85"/>
+      <circle cx="42" cy="52" r="2.2" fill="#D8F3DC" fill-opacity="0.7"/>
+    </svg>
+
+    <div class="hero-content hero-content-with-art">
+      <div class="hero-badge">
+        <span>📍 시온열린작은도서관 · 임시 도서관 안내</span>
+      </div>
+      <h2 class="hero-title">임시 도서관 오는 법</h2>
+    </div>
+
+    <div class="hero-glass-card">
+      <div class="hero-pill-row">
+        <span class="hero-info-pill">🏫 임시 위치: 본관 1층 미래성장소</span>
+        <span class="hero-info-pill">⬇️ 현관으로 들어오셔서 아래로 내려오셔야 합니다</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice-detail-stack" style="margin-top: 16px;">
+    <div class="notice-poster-wrap">
+      <img
+        src="./img/temp_map.png"
+        alt="시온열린작은도서관 임시 도서관 운영 안내 및 오는 법 약도"
+        class="notice-poster-img"
+      />
+    </div>
+
+    <article class="notice-card">
+      <h3 class="notice-card-title">🗺️ 위치 및 이용 가능 서비스</h3>
+      <ul class="notice-list">
+        <li><strong>임시 위치:</strong> 시온고등학교 <strong>본관 1층 미래성장소</strong> (중앙현관 또는 옆쪽현관으로 들어오신 뒤 계단으로 아래층으로 내려오시면 됩니다.)</li>
+        <li><strong>이용 가능 서비스:</strong> 우리 도서 반납, 상호대차 대출·반납, 독서 문화 프로그램 참여 등</li>
+        <li><strong>도서 대출 안내:</strong> 반납된 우리 도서관 책 및 일부 신간도서 대출 가능합니다.</li>
+      </ul>
+    </article>
+
+    <article class="warning-card" role="alert">
+      <h3 class="warning-card-title">🤫 본관 이용 시 부탁 말씀</h3>
+      <p class="warning-card-text">
+        본관은 학생들이 공부하는 공간입니다. 정숙한 이용 부탁드리며, 도서관 외 공간 출입은 자제해 주시면 감사하겠습니다.
+      </p>
+    </article>
+
+    <article class="notice-card">
+      <h3 class="notice-card-title">📞 문의</h3>
+      <p class="contact-desc">
+        오시는 길 및 이용 문의는 <strong>032-340-0194</strong>로 연락주세요.
+      </p>
+      <div class="contact-buttons">
+        <button
+          type="button"
+          class="btn-contact-secondary"
+          onclick="activateTab('notice')"
+        >
+          📢 공지사항 보기
+        </button>
+        <a
+          href="https://alpasq.bcl.go.kr/search/keyword/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-contact-primary"
+        >
+          🔍 부천시립도서관 도서 검색 ↗
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
     </main>
 
     <footer class="site-footer">
@@ -1637,7 +1763,7 @@
 
     function activateTab(tabId, syncHash) {
       if (syncHash === undefined) syncHash = true;
-      const validTabs = ['notice', 'december', 'special'];
+      const validTabs = ['notice', 'december', 'special', 'map'];
       if (validTabs.indexOf(tabId) === -1) {
         tabId = DEFAULT_TAB;
       }
@@ -1672,7 +1798,7 @@
 
     function getHashTab() {
       const hash = window.location.hash.replace('#', '').trim().toLowerCase();
-      if (['notice', 'december', 'special'].indexOf(hash) !== -1) {
+      if (['notice', 'december', 'special', 'map'].indexOf(hash) !== -1) {
         return hash;
       }
       return DEFAULT_TAB;
