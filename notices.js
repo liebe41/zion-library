@@ -25,10 +25,104 @@
 
 const NOTICES = [
   {
+    category: "프로그램",
+    pinned: false,
+    date: "2026.12.23",
+    title: "[겨울방학 재능기부] 초등 3~6학년 인기 보드게임 교실 모집",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 14px; word-break: keep-all;">
+            시온열린작은도서관에서 겨울방학 재능기부 프로그램으로 보드게임 교실을 엽니다.<br>
+            현재 휴관 중으로 임시 도서관으로 운영 중인 본관은 공간이 협소합니다.<br>
+            <strong style="color:#dc2626;">보호자분 없이 혼자서 참여 가능한 어린이만 신청 부탁드립니다.</strong>
+          </p>
+          <ul class="notice-list">
+            <li><strong>일시:</strong> 1월 11일(월) ~ 1월 15일(금) 오후 3:30 ~ 5:00</li>
+            <li><strong>대상:</strong> 초등 3~6학년 (정원 8명, 선착순 온라인 신청)</li>
+            <li><strong>장소:</strong> 시온열린작은도서관 임시도서관 (본관 1층 미래성장소)</li>
+            <li><strong>예정 보드게임:</strong> 캔트스탑, 포션폭발, 점박이, 해녀, 기즈모, 커피러쉬, 컨트롤브이, 캣 레이디, 더 마인드, 케미술사<br>
+            <span style="font-size: 13.5px; color: #64748b;">※ 참여 인원 및 연령 등 상황에 따라 게임의 종류는 변경될 수 있습니다.</span></li>
+            <li><strong>문의:</strong> 032-340-0194</li>
+          </ul>
+          <p style="margin: 14px 0 12px; font-weight: 700; color: #0f172a; word-break: keep-all;">
+            ※ 신청은 <strong style="color:#dc2626;">12/28(월) 오전 9시부터</strong> 가능합니다^^
+          </p>
+          <div class="contact-buttons" style="margin-bottom: 16px;">
+            <a
+              href="https://www.bcl.go.kr/site/reservation/lecture/lectureDetail?reservegroupid=30&menuid=019003001001002&reserveorganization=&lecturetarget=&submode=&ingtypeselect=P&reserveprogramid=L&lecturecategoryidselect=&searchtext=&searchselect=&termselect=&periodselect=2026&monthchoice=12&pagesize=10&currentpage=1&lectureid=8389&reserveprogramid=L"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contact-primary"
+            >
+              🎲 강좌 신청 페이지 ↗
+            </a>
+            <button
+              type="button"
+              class="btn-contact-secondary"
+              onclick="activateTab('map')"
+            >
+              📍 시온열린 임시도서관 오는 길
+            </button>
+          </div>
+          <div class="notice-poster-wrap">
+            <img
+              src="./img/boardgame.png"
+              alt="재능기부 겨울방학 프로그램 초등 3~6학년 보드게임 교실 안내"
+              class="notice-poster-img"
+            />
+          </div>
+        </article>
+      </div>
+    `
+  },
+  {
+    category: "프로그램",
+    pinned: false,
+    date: "2026.12.23",
+    title: "[비대면 온라인 강좌] 나니아 연대기로 보는 문학과 종교언어",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 14px; word-break: keep-all;">
+            시온열린작은도서관에서 비대면 온라인 강좌를 개최합니다.<br>
+            영화나 소설로 많이들 접해보셨을 <strong>《나니아 연대기》 속에 녹여져 있는 신학</strong>에 대해 발견해보는 인문학 강좌입니다.<br>
+            일반 대중을 위한 강좌이니 부담 없이 신청해주세요 ^^<br>
+            나니아 연대기 1편 《사자와 마녀와 옷장》을 읽고 오시면 좋지만 필수는 아닙니다.
+          </p>
+          <ul class="notice-list">
+            <li><strong>일시:</strong> 1월 21일, 1월 28일, 2월 4일 (목요일 저녁 7:30 ~ 8:30 / 60분씩, 총 3차시)</li>
+            <li><strong>대상:</strong> 누구나 (참가비 무료)</li>
+            <li><strong>진행 방법:</strong> 비대면 온라인 라이브 (네이버 웨일온 · <strong style="color:#dc2626;">사전 설치 필수</strong>)</li>
+            <li><strong>강사:</strong> 이준영</li>
+            <li><strong>신청 및 문의:</strong> 온라인 신청 및 전화 신청 (032-340-0194)</li>
+          </ul>
+          <div class="contact-buttons" style="margin: 16px 0;">
+            <a
+              href="https://www.bcl.go.kr/site/reservation/lecture/lectureDetail?reservegroupid=30&menuid=019003001001002&reserveorganization=&lecturetarget=&submode=lecture&ingtypeselect=&reserveprogramid=L&lecturecategoryidselect=&searchtext=&searchselect=&termselect=&periodselect=2026&monthchoice=12&pagesize=10&currentpage=1&lectureid=8388&reserveprogramid=L"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contact-primary"
+            >
+              📝 수강 신청 바로가기 ↗
+            </a>
+          </div>
+          <div class="notice-poster-wrap">
+            <img
+              src="./img/narnia.png"
+              alt="나니아 연대기로 보는 문학과 종교언어 온라인 강좌 안내"
+              class="notice-poster-img"
+            />
+          </div>
+        </article>
+      </div>
+    `
+  },
+  {
     category: "알림",
     pinned: true,
-    date: "auto",
-    title: "(12.16 수정됨)휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
+    date: "2026.12.16",
+    title: "휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
@@ -62,7 +156,7 @@ const NOTICES = [
   {
     category: "동아리",
     pinned: false,
-    date: "auto",
+    date: "2026.12.10",
     title: "독서동아리 모집 및 1~3월 선정도서 안내",
     content: `
       <div class="notice-detail-stack">
@@ -90,7 +184,7 @@ const NOTICES = [
   {
     category: "이벤트",
     pinned: false,
-    date: "auto",
+    date: "2026.12.02",
     title: "[부천시도서관] 연말 연체풀고 바로대출",
     content: `
       <div class="notice-detail-stack">
