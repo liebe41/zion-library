@@ -76,48 +76,7 @@ const NOTICES = [
       </div>
     `
   },
-  {
-    category: "프로그램",
-    pinned: false,
-    date: "2026.12.23",
-    title: "[비대면 온라인 강좌] 나니아 연대기로 보는 문학과 종교언어",
-    content: `
-      <div class="notice-detail-stack">
-        <article class="notice-card">
-          <p style="margin: 0 0 14px; word-break: keep-all;">
-            시온열린작은도서관에서 비대면 온라인 강좌를 개최합니다.<br>
-            영화나 소설로 많이들 접해보셨을 <strong>《나니아 연대기》 속에 녹여져 있는 신학</strong>에 대해 발견해보는 인문학 강좌입니다.<br>
-            일반 대중을 위한 강좌이니 부담 없이 신청해주세요 ^^<br>
-            나니아 연대기 1편 《사자와 마녀와 옷장》을 읽고 오시면 좋지만 필수는 아닙니다.
-          </p>
-          <ul class="notice-list">
-            <li><strong>일시:</strong> 1월 21일, 1월 28일, 2월 4일 (목요일 저녁 7:30 ~ 8:30 / 60분씩, 총 3차시)</li>
-            <li><strong>대상:</strong> 누구나 (참가비 무료)</li>
-            <li><strong>진행 방법:</strong> 비대면 온라인 라이브 (네이버 웨일온 · <strong style="color:#dc2626;">사전 설치 필수</strong>)</li>
-            <li><strong>강사:</strong> 이준영</li>
-            <li><strong>신청 및 문의:</strong> 온라인 신청 및 전화 신청 (032-340-0194)</li>
-          </ul>
-          <div class="contact-buttons" style="margin: 16px 0;">
-            <a
-              href="https://www.bcl.go.kr/site/reservation/lecture/lectureDetail?reservegroupid=30&menuid=019003001001002&reserveorganization=&lecturetarget=&submode=lecture&ingtypeselect=&reserveprogramid=L&lecturecategoryidselect=&searchtext=&searchselect=&termselect=&periodselect=2026&monthchoice=12&pagesize=10&currentpage=1&lectureid=8388&reserveprogramid=L"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-contact-primary"
-            >
-              📝 수강 신청 바로가기 ↗
-            </a>
-          </div>
-          <div class="notice-poster-wrap">
-            <img
-              src="./img/narnia.png"
-              alt="나니아 연대기로 보는 문학과 종교언어 온라인 강좌 안내"
-              class="notice-poster-img"
-            />
-          </div>
-        </article>
-      </div>
-    `
-  },
+
   {
     category: "알림",
     pinned: true,
