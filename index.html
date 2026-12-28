@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>시온열린작은도서관 · 임시 도서관 운영중</title>
-   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3356'/%3E%3Cpath d='M16 20c6-3 12-2 16 2 4-4 10-5 16-2v24c-6-3-12-2-16 2-4-4-10-5-16-2V20z' fill='%23ffffff'/%3E%3Cpath d='M32 22v24' stroke='%231f3356' stroke-width='2.5'/%3E%3Cpath d='M38 19v13l4-3 4 3V19z' fill='%23df5864'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3356'/%3E%3Cpath d='M16 20c6-3 12-2 16 2 4-4 10-5 16-2v24c-6-3-12-2-16 2-4-4-10-5-16-2V20z' fill='%23ffffff'/%3E%3Cpath d='M32 22v24' stroke='%231f3356' stroke-width='2.5'/%3E%3Cpath d='M38 19v13l4-3 4 3V19z' fill='%23df5864'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================================
        1. 기본 리셋 및 글자 크기·반응형 고정
@@ -25,8 +25,8 @@
       width: 100%;
       overflow-x: hidden;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      font-size: 15px;
+      line-height: 1.55;
       color: #1e293b;
       background-color: #f4f6f9;
       -webkit-font-smoothing: antialiased;
@@ -41,27 +41,37 @@
       font-family: inherit;
     }
 
-    /* 전체 중앙 컨테이너 */
+    /* 전체 중앙 컨테이너 (상단 여백 축소) */
     .page-wrapper {
       max-width: 820px;
       margin: 0 auto;
-      padding: 16px 12px 52px;
+      padding: 10px 10px 44px;
     }
 
     @media (min-width: 640px) {
       .page-wrapper {
-        padding: 28px 20px 68px;
+        padding: 16px 18px 56px;
       }
     }
 
+    /* 최상단 이미지 배너 */
+    .top-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
     /* =========================================================================
-       2. 최상단 도서관 타이틀 헤더
+       2. 최상단 도서관 타이틀 헤더 (미사용 예비 스타일 유지)
        ========================================================================= */
     .site-header {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      padding: 4px 6px 16px;
+      padding: 4px 6px 12px;
     }
 
     @media (min-width: 640px) {
@@ -69,7 +79,7 @@
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
-        padding: 4px 8px 18px;
+        padding: 4px 8px 14px;
       }
     }
 
@@ -119,101 +129,101 @@
     }
 
     /* =========================================================================
-       3. 상단 3단 물리적 폴더 인덱스 탭 (.folder-tabs-row)
+       3. 상단 4단 물리적 폴더 인덱스 탭 (.folder-tabs-row)
        ========================================================================= */
-   .folder-tabs-row {
-  display: flex;
-  align-items: stretch;
-  gap: 3px;
-  padding-left: 10px;
-  padding-right: 10px;
-  position: relative;
-  z-index: 10;
-}
+    .folder-tabs-row {
+      display: flex;
+      align-items: stretch;
+      gap: 3px;
+      padding-left: 8px;
+      padding-right: 8px;
+      position: relative;
+      z-index: 10;
+    }
 
-@media (min-width: 640px) {
-  .folder-tabs-row {
-    align-items: flex-end;
-    gap: 6px;
-    padding-left: 28px;
-    padding-right: 28px;
-  }
-}
+    @media (min-width: 640px) {
+      .folder-tabs-row {
+        align-items: flex-end;
+        gap: 5px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
 
-.folder-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  gap: 3px;
-  white-space: normal;
-  word-break: keep-all;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
-  padding: 8px 5px;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border: 1.5px solid #cbd5e1;
-  border-bottom: none;
-  background-color: #e4ebf2;
-  color: #475569;
-  margin-bottom: 0;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
+    .folder-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 3px;
+      white-space: normal;
+      word-break: keep-all;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 7px 4px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-bottom: none;
+      background-color: #e4ebf2;
+      color: #475569;
+      margin-bottom: 0;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
 
-.folder-tab:hover {
-  background-color: #d8e2ec;
-  color: #1e293b;
-}
+    .folder-tab:hover {
+      background-color: #d8e2ec;
+      color: #1e293b;
+    }
 
-.folder-tab.active {
-  background-color: #ffffff;
-  color: #0f172a;
-  font-weight: 700;
-  border: 1.5px solid #cbd5e1;
-  border-bottom: 2px solid #ffffff;
-  margin-bottom: -1.5px;
-  position: relative;
-  z-index: 10;
-  padding-top: 9.5px;
-  padding-bottom: 9.5px;
-}
+    .folder-tab.active {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      border-bottom: 2px solid #ffffff;
+      margin-bottom: -1.5px;
+      position: relative;
+      z-index: 10;
+      padding-top: 8.5px;
+      padding-bottom: 8.5px;
+    }
 
-@media (min-width: 640px) {
-  .folder-tab {
-    flex: none;
-    white-space: nowrap;
-    font-size: 14px;
-    padding: 11px 16px;
-    gap: 6px;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 14px;
-  }
+    @media (min-width: 640px) {
+      .folder-tab {
+        flex: none;
+        white-space: nowrap;
+        font-size: 13.5px;
+        padding: 9px 16px;
+        gap: 5px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+      }
 
-  .folder-tab.active {
-    padding-top: 12.5px;
-    padding-bottom: 12.5px;
-  }
-}
+      .folder-tab.active {
+        padding-top: 10.5px;
+        padding-bottom: 10.5px;
+      }
+    }
 
-    /* 메인 폴더 본문 카드 */
+    /* 메인 폴더 본문 카드 (패딩 축소) */
     .folder-panel {
       background-color: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
       position: relative;
       z-index: 5;
     }
 
     @media (min-width: 640px) {
       .folder-panel {
-        border-radius: 24px;
-        padding: 28px;
+        border-radius: 20px;
+        padding: 16px 20px 22px;
       }
     }
 
@@ -226,21 +236,21 @@
     }
 
     /* =========================================================================
-       4. 출판 포스터 스타일 상단 히어로 배너 (.hero-banner)
+       4. 슬림형 상단 히어로 배너 (.hero-banner) — 세로 폭 대폭 축소
        ========================================================================= */
     .hero-banner {
-      border-radius: 18px;
-      padding: 24px 20px;
+      border-radius: 12px;
+      padding: 11px 14px;
       color: #ffffff;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
     }
 
     @media (min-width: 640px) {
       .hero-banner {
-        border-radius: 20px;
-        padding: 34px 32px;
+        border-radius: 14px;
+        padding: 13px 20px;
       }
     }
 
@@ -252,11 +262,11 @@
     .banner-notice::before {
       content: '';
       position: absolute;
-      top: -60px;
-      right: -40px;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(255, 245, 228, 0.45) 0%, rgba(255, 245, 228, 0) 70%);
+      top: -50px;
+      right: -30px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255, 245, 228, 0.42) 0%, rgba(255, 245, 228, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
@@ -264,11 +274,11 @@
     .banner-notice::after {
       content: '';
       position: absolute;
-      bottom: -80px;
-      left: -40px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(190, 49, 68, 0.35) 0%, rgba(190, 49, 68, 0) 70%);
+      bottom: -60px;
+      left: -30px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(190, 49, 68, 0.30) 0%, rgba(190, 49, 68, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
@@ -283,8 +293,8 @@
       position: absolute;
       top: -40px;
       right: -20px;
-      width: 310px;
-      height: 310px;
+      width: 230px;
+      height: 230px;
       background: radial-gradient(circle, rgba(253, 224, 142, 0.28) 0%, rgba(253, 224, 142, 0) 68%);
       pointer-events: none;
       z-index: 1;
@@ -293,11 +303,11 @@
     .banner-december::after {
       content: '';
       position: absolute;
-      bottom: -70px;
+      bottom: -60px;
       left: 15%;
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, rgba(96, 165, 250, 0) 70%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, rgba(96, 165, 250, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
@@ -310,11 +320,11 @@
     .banner-special::before {
       content: '';
       position: absolute;
-      top: -45px;
-      right: -25px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(217, 119, 6, 0.08) 45%, rgba(251, 191, 36, 0) 72%);
+      top: -40px;
+      right: -20px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.26) 0%, rgba(217, 119, 6, 0.08) 45%, rgba(251, 191, 36, 0) 72%);
       pointer-events: none;
       z-index: 1;
     }
@@ -322,64 +332,63 @@
     .banner-special::after {
       content: '';
       position: absolute;
-      bottom: -75px;
-      left: -30px;
-      width: 250px;
-      height: 250px;
+      bottom: -60px;
+      left: -25px;
+      width: 190px;
+      height: 190px;
       background: radial-gradient(circle, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
 
     /* 배너 4: 임시도서관 오는 법 (포레스트 그린) */
-.banner-map {
-  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
-}
+    .banner-map {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #40916c 100%);
+    }
 
-.banner-map::before {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -30px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(216, 243, 220, 0.32) 0%, rgba(216, 243, 220, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
-}
+    .banner-map::before {
+      content: '';
+      position: absolute;
+      top: -45px;
+      right: -25px;
+      width: 230px;
+      height: 230px;
+      background: radial-gradient(circle, rgba(216, 243, 220, 0.30) 0%, rgba(216, 243, 220, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
 
-.banner-map::after {
-  content: '';
-  position: absolute;
-  bottom: -75px;
-  left: -35px;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(16, 61, 44, 0.35) 0%, rgba(16, 61, 44, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
-}
-    
-    /* 배너 우측 인라인 SVG 일러스트 */
+    .banner-map::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -30px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(16, 61, 44, 0.32) 0%, rgba(16, 61, 44, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 배너 우측 인라인 SVG 일러스트 (배경 장식 크기로 축소·수직 중앙 정렬) */
     .hero-art {
       position: absolute;
-      right: 6px;
-      top: 10px;
-      width: 175px;
-      height: 175px;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 88px;
+      height: 88px;
       opacity: 0.22;
       pointer-events: none;
       z-index: 1;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     @media (min-width: 640px) {
       .hero-art {
-        right: 22px;
-        top: 16px;
-        width: 215px;
-        height: 215px;
-        opacity: 0.85;
+        right: 12px;
+        width: 108px;
+        height: 108px;
+        opacity: 0.55;
       }
     }
 
@@ -390,23 +399,33 @@
 
     @media (min-width: 640px) {
       .hero-content-with-art {
-        max-width: 470px;
+        padding-right: 108px;
       }
+    }
+
+    /* 배지와 제목을 한 줄에 슬림 배치 */
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 12.5px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11px;
       font-weight: 600;
+      line-height: 1.3;
       color: #ffffff;
+      flex-shrink: 0;
     }
 
     .hero-badge-gold {
@@ -415,112 +434,243 @@
     }
 
     .hero-title {
-      margin: 14px 0 10px;
-      font-size: 22px;
+      margin: 0;
+      font-size: 16.5px;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.28;
       letter-spacing: -0.02em;
       color: #ffffff;
       word-break: keep-all;
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.15);
     }
 
     @media (min-width: 640px) {
       .hero-title {
-        font-size: 28px;
+        font-size: 18.5px;
       }
     }
 
-    /* 하단 반투명 유리 질감(Frosted Glass) 안내 카드 */
+    /* 하단 반투명 유리 질감(Frosted Glass) 안내 카드 — 슬림형 */
     .hero-glass-card {
       position: relative;
       z-index: 2;
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.96);
       word-break: keep-all;
     }
 
     @media (min-width: 640px) {
       .hero-glass-card {
-        margin-top: 18px;
-        padding: 16px 18px;
-        font-size: 14.5px;
+        margin-top: 8px;
+        margin-right: 108px;
+        padding: 7px 12px;
+        font-size: 12.5px;
+        line-height: 1.45;
       }
     }
 
     .hero-glass-title {
-      display: block;
+      display: inline;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 4px;
-      font-size: 14px;
+      margin-right: 6px;
+      font-size: 12px;
     }
 
     @media (min-width: 640px) {
       .hero-glass-title {
-        font-size: 15px;
+        font-size: 12.5px;
       }
+    }
+
+    .hero-glass-title.block-line {
+      display: block;
+      margin-right: 0;
+      margin-bottom: 1px;
     }
 
     .hero-pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .hero-info-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 10px;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 6px;
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      font-size: 11.5px;
       font-weight: 700;
+      line-height: 1.35;
       color: #ffffff;
     }
 
+    @media (min-width: 640px) {
+      .hero-info-pill {
+        font-size: 12px;
+      }
+    }
+
     /* =========================================================================
-       5. 탭 1: 공지사항 제목 목록 + 선택된 공지 상세 본문 카드
+       5. 탭 1: 공지사항 필터·검색 + 슬림 목록(4건/페이지) + 페이지 번호(5개씩)
        ========================================================================= */
     .notice-board-section {
-      margin-top: 18px;
+      margin-top: 12px;
     }
 
     .notice-board-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       padding: 0 2px;
     }
 
     .notice-board-label {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #0f172a;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      line-height: 1.3;
     }
 
     .notice-board-hint {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: #64748b;
+      line-height: 1.3;
     }
 
+    /* 분류 필터 + 검색 바 (한 줄 컴팩트 배치) */
+    .notice-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .notice-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+    }
+
+    .notice-cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .notice-filter-btn {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .notice-filter-btn:hover {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .notice-filter-btn.active {
+      background-color: #df5864;
+      border-color: #df5864;
+      color: #ffffff;
+    }
+
+    .notice-search-wrap {
+      position: relative;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .notice-search-wrap {
+        width: 210px;
+      }
+    }
+
+    .notice-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: #94a3b8;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .notice-search-input {
+      width: 100%;
+      height: 29px;
+      padding: 0 26px 0 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .notice-search-input:focus {
+      border-color: #df5864;
+      box-shadow: 0 0 0 2px rgba(223, 88, 100, 0.14);
+    }
+
+    .notice-search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border: none;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      color: #475569;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .notice-search-clear.visible {
+      display: inline-flex;
+    }
+
+    /* 슬림 공지 목록 박스 */
     .notice-list-box {
       border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
       background-color: #ffffff;
     }
@@ -528,15 +678,18 @@
     .notice-row-btn {
       width: 100%;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 13px 16px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
       background-color: #ffffff;
       border: none;
       border-bottom: 1px solid #f1f5f9;
       text-align: left;
+      line-height: 1.3;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.14s ease;
     }
 
     .notice-row-btn:last-child {
@@ -549,23 +702,20 @@
 
     .notice-row-btn.active {
       background-color: #fff5f5;
-      box-shadow: inset 3.5px 0 0 #df5864;
+      box-shadow: inset 3px 0 0 #df5864;
     }
 
     @media (min-width: 640px) {
       .notice-row-btn {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 18px;
+        gap: 10px;
+        padding: 7px 14px;
       }
     }
 
     .notice-row-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       min-width: 0;
       flex: 1;
     }
@@ -573,32 +723,41 @@
     .notice-cat-badge {
       display: inline-block;
       flex-shrink: 0;
-      padding: 2px 8px;
+      padding: 1px 6px;
       border-radius: 999px;
       background-color: #f1f5f9;
       color: #475569;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
+      line-height: 1.3;
     }
 
     .notice-pin-badge {
       display: inline-block;
       flex-shrink: 0;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       background-color: #fee2e2;
       color: #b91c1c;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
+      line-height: 1.3;
     }
 
     .notice-row-title {
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 600;
+      line-height: 1.3;
       color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .notice-row-title {
+        font-size: 13.5px;
+      }
     }
 
     .notice-row-btn.active .notice-row-title {
@@ -610,76 +769,154 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .notice-row-date {
-      font-size: 12.5px;
+      font-size: 11px;
+      line-height: 1.25;
       color: #64748b;
       font-variant-numeric: tabular-nums;
     }
 
+    @media (min-width: 640px) {
+      .notice-row-date {
+        font-size: 11.5px;
+      }
+    }
+
     .notice-row-state {
-      font-size: 11.5px;
+      display: none;
+      font-size: 11px;
       font-weight: 700;
+      line-height: 1.25;
       color: #df5864;
+    }
+
+    @media (min-width: 640px) {
+      .notice-row-state {
+        display: inline;
+      }
+    }
+
+    .notice-empty-state {
+      padding: 20px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .notice-empty-state button {
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 페이지네이션 (5개 페이지 번호 묶음) */
+    .notice-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .page-btn {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .page-btn:hover:not(:disabled):not(.active) {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .page-btn.active {
+      background-color: #df5864;
+      border-color: #df5864;
+      color: #ffffff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
     /* 선택된 공지 본문 컨테이너 */
     .notice-detail-wrapper {
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .notice-detail-header {
       background-color: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
     }
 
     .notice-detail-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
 
     .notice-detail-title {
       margin: 0;
-      font-size: 17.5px;
+      font-size: 16px;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.4;
+      line-height: 1.35;
       word-break: keep-all;
     }
 
     .notice-detail-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .notice-card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 20px;
-      font-size: 15px;
-      line-height: 1.65;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14.5px;
+      line-height: 1.6;
       color: #1e293b;
     }
 
     .notice-card-title {
-      margin: 0 0 12px;
-      font-size: 16.5px;
+      margin: 0 0 10px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #0f172a;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .notice-list {
@@ -687,7 +924,7 @@
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       word-break: keep-all;
     }
 
@@ -697,11 +934,12 @@
     }
 
     .notice-poster-wrap {
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
       background-color: #ffffff;
+      margin-top: 10px;
     }
 
     .notice-poster-img {
@@ -713,13 +951,13 @@
     .warning-card {
       background-color: #fef2f2;
       border: 1.5px solid #fca5a5;
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 16px;
     }
 
     .warning-card-title {
-      margin: 0 0 8px;
-      font-size: 16px;
+      margin: 0 0 6px;
+      font-size: 15px;
       font-weight: 800;
       color: #b91c1c;
     }
@@ -727,26 +965,26 @@
     .warning-card-text {
       margin: 0;
       color: #dc2626;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 1.55;
       word-break: keep-all;
     }
 
     .warning-note {
       display: inline-block;
-      margin-top: 8px;
-      padding: 3px 10px;
+      margin-top: 6px;
+      padding: 2px 9px;
       border-radius: 6px;
       background-color: #fee2e2;
       color: #b91c1c;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
     .contact-desc {
-      margin: 0 0 14px;
-      font-size: 15px;
+      margin: 0 0 12px;
+      font-size: 14.5px;
       color: #1e293b;
     }
 
@@ -758,19 +996,19 @@
     .contact-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn-contact-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 9px;
       background-color: #df5864;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -785,13 +1023,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 9px;
       border: 1px solid #cbd5e1;
       background-color: #f8fafc;
       color: #0f172a;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease;
@@ -807,18 +1045,19 @@
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0 16px;
+      gap: 6px;
+      margin: 10px 0 10px;
     }
 
     .filter-btn {
-      padding: 8px 15px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
       background-color: #ffffff;
       color: #475569;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
+      line-height: 1.3;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -841,40 +1080,40 @@
     }
 
     .books-list {
-      margin-top: 16px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .book-card {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .book-card:hover {
       border-color: #cbd5e1;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
 
     @media (min-width: 640px) {
       .book-card {
         align-items: center;
-        padding: 16px 18px;
-        gap: 18px;
+        padding: 13px 16px;
+        gap: 16px;
       }
     }
 
     .book-thumb {
-      width: 64px;
-      height: 92px;
-      border-radius: 8px;
+      width: 60px;
+      height: 86px;
+      border-radius: 7px;
       overflow: hidden;
       flex-shrink: 0;
       border: 1px solid #e2e8f0;
@@ -884,8 +1123,8 @@
 
     @media (min-width: 640px) {
       .book-thumb {
-        width: 72px;
-        height: 104px;
+        width: 68px;
+        height: 98px;
       }
     }
 
@@ -903,7 +1142,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 5px;
+      padding: 6px 4px;
       text-align: center;
       user-select: none;
     }
@@ -924,15 +1163,15 @@
     }
 
     .jacket-num {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       opacity: 0.75;
     }
 
     .jacket-title {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -941,7 +1180,7 @@
     }
 
     .jacket-tag {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
       opacity: 0.85;
     }
@@ -951,7 +1190,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     @media (min-width: 640px) {
@@ -959,7 +1198,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 14px;
       }
     }
 
@@ -973,14 +1212,14 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .badge-cat {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
@@ -1001,25 +1240,25 @@
     }
 
     .book-author {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #64748b;
       font-weight: 500;
     }
 
     .book-title {
-      margin: 0 0 5px;
-      font-size: 15.5px;
+      margin: 0 0 3px;
+      font-size: 15px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.4;
+      line-height: 1.35;
       word-break: keep-all;
     }
 
     .book-desc {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #334155;
-      line-height: 1.55;
+      line-height: 1.5;
       word-break: keep-all;
     }
 
@@ -1034,11 +1273,11 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 7px 12px;
+      border-radius: 8px;
       background-color: #1f3356;
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       transition: background-color 0.15s ease;
@@ -1059,8 +1298,8 @@
     /* 하단 푸터 */
     .site-footer {
       text-align: center;
-      padding: 24px 12px 0;
-      font-size: 13px;
+      padding: 18px 12px 0;
+      font-size: 12.5px;
       color: #64748b;
     }
   </style>
@@ -1068,6 +1307,16 @@
 <body>
 
   <script>
+    /**
+     * =========================================================================
+     *  [공지사항 목록 페이지 설정]
+     *  - NOTICES_PER_PAGE    : 한 페이지에 보여줄 공지사항 개수 (기본 4개)
+     *  - NOTICE_PAGE_BUTTONS : 하단에 한 번에 보여줄 페이지 번호 개수 (기본 5개)
+     * =========================================================================
+     */
+    const NOTICES_PER_PAGE = 4;
+    const NOTICE_PAGE_BUTTONS = 5;
+
     /**
      * =========================================================================
      *  [표지 이미지 주소 입력 안내]
@@ -1132,36 +1381,27 @@
     /**
      * =========================================================================
      *  [기본 첫 화면 탭 설정]
-     *  사이트 접속 시 가장 먼저 보여줄 탭 ID를 지정합니다.
-     *  - 'special'  : 🕯️ 추모 특별전
      *  - 'notice'   : 📢 공지사항
      *  - 'december' : ❄️ 12월 북큐레이션
+     *  - 'special'  : 🕯️ 추모 특별전
+     *  - 'map'      : 📍 임시도서관 오는 법
      * =========================================================================
      */
     const DEFAULT_TAB = 'notice';
   </script>
 
   <div class="page-wrapper">
-    <!-- 최상단 도서관 타이틀 헤더 -->
-<!--    <header class="site-header">
-      <button type="button" class="site-brand" onclick="activateTab('notice')">
-        <span class="site-brand-dot" aria-hidden="true"></span>
-        <span class="site-brand-title">시온열린작은도서관</span>
-      </button>
-      <p class="site-brand-sub">문은 잠시 닫혀도, 독서는 계속됩니다</p>
-    </header> 
--->
-<img src="./img/head.png" alt="시온열린작은도서관 - 문은 잠시 닫혀도, 독서는 계속됩니다" style="width: 100%; height: auto; display: block; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);">
+    <!-- 최상단 도서관 이미지 배너 -->
+    <img src="./img/head.jpg" width="1024" height="211" alt="시온열린작은도서관 - 문은 잠시 닫혀도, 독서는 계속됩니다" class="top-banner-img">
 
-    
-    <!-- 상단 3단 물리적 폴더 인덱스 탭 -->
+    <!-- 상단 4단 물리적 폴더 인덱스 탭 -->
     <nav class="folder-tabs-row" role="tablist" aria-label="도서관 안내 메뉴">
       <button
         type="button"
         role="tab"
-        aria-selected="false"
+        aria-selected="true"
         id="notice"
-        class="folder-tab"
+        class="folder-tab active"
         onclick="activateTab('notice')"
       >
         📢 공지사항
@@ -1179,23 +1419,23 @@
       <button
         type="button"
         role="tab"
-        aria-selected="true"
+        aria-selected="false"
         id="special"
-        class="folder-tab active"
+        class="folder-tab"
         onclick="activateTab('special')"
       >
         🕯️ 추모 특별전
       </button>
       <button
-  type="button"
-  role="tab"
-  aria-selected="false"
-  id="map"
-  class="folder-tab"
-  onclick="activateTab('map')"
->
-  📍 임시도서관 오는 법
-</button>
+        type="button"
+        role="tab"
+        aria-selected="false"
+        id="map"
+        class="folder-tab"
+        onclick="activateTab('map')"
+      >
+        📍 임시도서관 오는 법
+      </button>
     </nav>
 
     <!-- 메인 폴더 본문 카드 -->
@@ -1203,7 +1443,7 @@
       <!-- =================================================================== -->
       <!--  TAB 1: 📢 공지사항                                                  -->
       <!-- =================================================================== -->
-      <section id="panel-notice" role="tabpanel" class="tab-panel">
+      <section id="panel-notice" role="tabpanel" class="tab-panel active">
         <div class="hero-banner banner-notice">
           <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M46 196V96C46 60.6538 74.6538 32 110 32C145.346 32 174 60.6538 174 96V196" stroke="#FFF8F0" stroke-width="1.6" stroke-opacity="0.5"/>
@@ -1228,27 +1468,51 @@
           </svg>
 
           <div class="hero-content hero-content-with-art">
-            <div class="hero-badge">
-              <span>● 시온열린작은도서관 · 운영 안내</span>
+            <div class="hero-top-row">
+              <span class="hero-badge">● 운영 안내</span>
+              <h2 class="hero-title">문은 잠시 닫혀도, 독서는 계속됩니다</h2>
             </div>
-            <h2 class="hero-title">문은 잠시 닫혀도,<br />독서는 계속됩니다</h2>
           </div>
 
           <div class="hero-glass-card">
             <div class="hero-pill-row">
               <span class="hero-info-pill">📅 휴관 기간: 2026.12.01 ~ 2027.03.31</span>
-              <span class="hero-info-pill">🔄 부천시립도서관 상호대차 이용 가능</span>
+              <span class="hero-info-pill">🔄 반납 및 일부 반납도서 대출, 상호대차 이용 가능</span>
             </div>
           </div>
         </div>
 
-        <!-- 공지사항 제목 목록 + 선택된 본문 보기 -->
+        <!-- 공지사항 분류 필터 + 검색 + 슬림 목록 (4개/페이지, 번호 5개씩) -->
         <div class="notice-board-section">
           <div class="notice-board-header">
             <span class="notice-board-label">📋 공지사항 목록 <span id="notice-total-count" style="color:#df5864;"></span></span>
             <span class="notice-board-hint">제목을 누르면 아래에 내용이 표시됩니다</span>
           </div>
+
+          <div class="notice-toolbar">
+            <div id="notice-cat-filters" class="notice-cat-filters" role="group" aria-label="공지 분류"></div>
+            <div class="notice-search-wrap">
+              <span class="notice-search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="text"
+                id="notice-search-input"
+                class="notice-search-input"
+                placeholder="제목·내용 검색"
+                aria-label="공지사항 검색"
+                oninput="onNoticeSearchInput()"
+              />
+              <button
+                type="button"
+                id="notice-search-clear"
+                class="notice-search-clear"
+                aria-label="검색어 지우기"
+                onclick="clearNoticeSearch()"
+              >✕</button>
+            </div>
+          </div>
+
           <div id="notice-list-box" class="notice-list-box" role="list"></div>
+          <nav id="notice-pagination" class="notice-pagination" aria-label="공지사항 페이지 이동"></nav>
         </div>
 
         <div id="notice-detail-view" class="notice-detail-wrapper"></div>
@@ -1284,10 +1548,10 @@
           </svg>
 
           <div class="hero-content hero-content-with-art">
-            <div class="hero-badge">
-              <span>❄️ 시온열린작은도서관 · 12월 북큐레이션</span>
+            <div class="hero-top-row">
+              <span class="hero-badge">❄️ 12월 북큐레이션</span>
+              <h2 class="hero-title">겨울, 마음과 일상의 월동준비</h2>
             </div>
-            <h2 class="hero-title">겨울, 마음과 일상의 월동준비</h2>
           </div>
 
           <div class="hero-glass-card">
@@ -1329,7 +1593,7 @@
       <!-- =================================================================== -->
       <!--  TAB 3: 🕯️ 추모 특별전                                               -->
       <!-- =================================================================== -->
-      <section id="panel-special" role="tabpanel" class="tab-panel active">
+      <section id="panel-special" role="tabpanel" class="tab-panel">
         <div class="hero-banner banner-special">
           <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="110" cy="84" r="46" stroke="#FCD34D" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
@@ -1357,15 +1621,15 @@
           </svg>
 
           <div class="hero-content hero-content-with-art">
-            <div class="hero-badge hero-badge-gold">
-              <span>🕯️ 시온열린작은도서관 · 추모 특별전</span>
+            <div class="hero-top-row">
+              <span class="hero-badge hero-badge-gold">🕯️ 추모 특별전</span>
+              <h2 class="hero-title">친절은 복리로 불어난다, 워런 버핏을 기리며</h2>
             </div>
-            <h2 class="hero-title">친절은 복리로 불어난다,<br />워런 버핏을 기리며</h2>
           </div>
 
           <div class="hero-glass-card">
-            <span class="hero-glass-title">“친절은 복리로 불어난다. 우리가 사들인 어떤 투자자산보다 높은 수익률로.”</span>
-            평생 책과 함께 사유하며 부와 지혜, 그리고 따뜻한 친절을 세상에 나눈 오마하의 현인을 추모합니다.<br>어린이부터 어른까지 함께 읽을 수 있는 그의 삶과 철학 도서를 부천시립도서관 상호대차로 만나보세요.
+            <span class="hero-glass-title block-line">“친절은 복리로 불어난다. 우리가 사들인 어떤 투자자산보다 높은 수익률로.”</span>
+            평생 책과 함께 사유하며 부와 지혜, 그리고 따뜻한 친절을 세상에 나눈 오마하의 현인을 추모합니다. 어린이부터 어른까지 함께 읽을 수 있는 그의 삶과 철학 도서를 부천시립도서관 상호대차로 만나보세요.
           </div>
         </div>
 
@@ -1398,87 +1662,88 @@
 
         <div id="special-books-container" class="books-list"></div>
       </section>
+
       <!-- =================================================================== -->
-<!--  TAB 4: 📍 임시도서관 오는 법                                        -->
-<!-- =================================================================== -->
-<section id="panel-map" role="tabpanel" class="tab-panel">
-  <div class="hero-banner banner-map">
-    <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M44 156L84 140L136 158L176 142V66L136 82L84 64L44 80V156Z" fill="#D8F3DC" fill-opacity="0.14" stroke="#D8F3DC" stroke-width="1.6" stroke-linejoin="round"/>
-      <line x1="84" y1="64" x2="84" y2="140" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
-      <line x1="136" y1="82" x2="136" y2="158" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
-      <path d="M62 126C78 122 92 104 110 104C126 104 134 118 156 112" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
-      <path d="M110 46C95.6406 46 84 57.6406 84 72C84 90.5 110 116 110 116C110 116 136 90.5 136 72C136 57.6406 124.359 46 110 46Z" fill="#FEF08A" fill-opacity="0.24" stroke="#FEF08A" stroke-width="1.8" stroke-linejoin="round"/>
-      <circle cx="110" cy="72" r="9" fill="#FEF08A" fill-opacity="0.85"/>
-      <path d="M174 42L176 47L181 49L176 51L174 56L172 51L167 49L172 47L174 42Z" fill="#D8F3DC" fill-opacity="0.85"/>
-      <circle cx="42" cy="52" r="2.2" fill="#D8F3DC" fill-opacity="0.7"/>
-    </svg>
+      <!--  TAB 4: 📍 임시도서관 오는 법                                        -->
+      <!-- =================================================================== -->
+      <section id="panel-map" role="tabpanel" class="tab-panel">
+        <div class="hero-banner banner-map">
+          <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M44 156L84 140L136 158L176 142V66L136 82L84 64L44 80V156Z" fill="#D8F3DC" fill-opacity="0.14" stroke="#D8F3DC" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="84" y1="64" x2="84" y2="140" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
+            <line x1="136" y1="82" x2="136" y2="158" stroke="#D8F3DC" stroke-width="1.2" stroke-opacity="0.45"/>
+            <path d="M62 126C78 122 92 104 110 104C126 104 134 118 156 112" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
+            <path d="M110 46C95.6406 46 84 57.6406 84 72C84 90.5 110 116 110 116C110 116 136 90.5 136 72C136 57.6406 124.359 46 110 46Z" fill="#FEF08A" fill-opacity="0.24" stroke="#FEF08A" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="110" cy="72" r="9" fill="#FEF08A" fill-opacity="0.85"/>
+            <path d="M174 42L176 47L181 49L176 51L174 56L172 51L167 49L172 47L174 42Z" fill="#D8F3DC" fill-opacity="0.85"/>
+            <circle cx="42" cy="52" r="2.2" fill="#D8F3DC" fill-opacity="0.7"/>
+          </svg>
 
-    <div class="hero-content hero-content-with-art">
-      <div class="hero-badge">
-        <span>📍 시온열린작은도서관 · 임시 도서관 안내</span>
-      </div>
-      <h2 class="hero-title">임시 도서관 오는 법</h2>
-    </div>
+          <div class="hero-content hero-content-with-art">
+            <div class="hero-top-row">
+              <span class="hero-badge">📍 임시 도서관 안내</span>
+              <h2 class="hero-title">임시 도서관 오는 법</h2>
+            </div>
+          </div>
 
-    <div class="hero-glass-card">
-      <div class="hero-pill-row">
-        <span class="hero-info-pill">🏫 임시 위치: 본관 1층 미래성장소</span>
-        <span class="hero-info-pill">⬇️ 현관으로 들어오셔서 아래로 내려오셔야 합니다</span>
-      </div>
-    </div>
-  </div>
+          <div class="hero-glass-card">
+            <div class="hero-pill-row">
+              <span class="hero-info-pill">🏫 임시 위치: 본관 1층 미래성장소</span>
+              <span class="hero-info-pill">⬇️ 현관으로 들어오셔서 아래로 내려오셔야 합니다</span>
+            </div>
+          </div>
+        </div>
 
-  <div class="notice-detail-stack" style="margin-top: 16px;">
-    <div class="notice-poster-wrap">
-      <img
-        src="./img/temp_map.png"
-        alt="시온열린작은도서관 임시 도서관 운영 안내 및 오는 법 약도"
-        class="notice-poster-img"
-      />
-    </div>
+        <div class="notice-detail-stack" style="margin-top: 12px;">
+          <div class="notice-poster-wrap" style="margin-top: 0;">
+            <img
+              src="./img/도서관오는법.jpg"
+              alt="시온열린작은도서관 임시 도서관 운영 안내 및 오는 법 약도"
+              class="notice-poster-img"
+            />
+          </div>
 
-    <article class="notice-card">
-      <h3 class="notice-card-title">🗺️ 위치 및 이용 가능 서비스</h3>
-      <ul class="notice-list">
-        <li><strong>임시 위치:</strong> 시온고등학교 <strong>본관 1층 미래성장소</strong> (중앙현관 또는 옆쪽현관으로 들어오신 뒤 계단으로 아래층으로 내려오시면 됩니다.)</li>
-        <li><strong>이용 가능 서비스:</strong> 우리 도서 반납, 상호대차 대출·반납, 독서 문화 프로그램 참여 등</li>
-        <li><strong>도서 대출 안내:</strong> 반납된 우리 도서관 책 및 일부 신간도서 대출 가능합니다.</li>
-      </ul>
-    </article>
+          <article class="notice-card">
+            <h3 class="notice-card-title">🗺️ 위치 및 이용 가능 서비스</h3>
+            <ul class="notice-list">
+              <li><strong>임시 위치:</strong> 시온고등학교 <strong>본관 1층 미래성장소</strong> (중앙현관 또는 옆쪽현관으로 들어오신 뒤 계단으로 아래층으로 내려오시면 됩니다.)</li>
+              <li><strong>이용 가능 서비스:</strong> 우리 도서 반납, 상호대차 대출·반납, 독서 문화 프로그램 참여 등</li>
+              <li><strong>도서 대출 안내:</strong> 반납된 우리 도서관 책 및 일부 신간도서 대출 가능합니다.</li>
+            </ul>
+          </article>
 
-    <article class="warning-card" role="alert">
-      <h3 class="warning-card-title">🤫 본관 이용 시 부탁 말씀</h3>
-      <p class="warning-card-text">
-        본관은 학생들이 공부하는 공간입니다. 정숙한 이용 부탁드리며, 도서관 외 공간 출입은 자제해 주시면 감사하겠습니다.
-      </p>
-    </article>
+          <article class="warning-card" role="alert">
+            <h3 class="warning-card-title">🤫 본관 이용 시 부탁 말씀</h3>
+            <p class="warning-card-text">
+              본관은 학생들이 공부하는 공간입니다. 정숙한 이용 부탁드리며, 도서관 외 공간 출입은 자제해 주시면 감사하겠습니다.
+            </p>
+          </article>
 
-    <article class="notice-card">
-      <h3 class="notice-card-title">📞 문의</h3>
-      <p class="contact-desc">
-        오시는 길 및 이용 문의는 <strong>032-340-0194</strong>로 연락주세요.
-      </p>
-      <div class="contact-buttons">
-        <button
-          type="button"
-          class="btn-contact-secondary"
-          onclick="activateTab('notice')"
-        >
-          📢 공지사항 보기
-        </button>
-        <a
-          href="https://alpasq.bcl.go.kr/search/keyword/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-contact-primary"
-        >
-          🔍 부천시립도서관 도서 검색 ↗
-        </a>
-      </div>
-    </article>
-  </div>
-</section>
+          <article class="notice-card">
+            <h3 class="notice-card-title">📞 문의</h3>
+            <p class="contact-desc">
+              오시는 길 및 이용 문의는 <strong>032-340-0194</strong>로 연락주세요.
+            </p>
+            <div class="contact-buttons">
+              <button
+                type="button"
+                class="btn-contact-secondary"
+                onclick="activateTab('notice')"
+              >
+                📢 공지사항 보기
+              </button>
+              <a
+                href="https://alpasq.bcl.go.kr/search/keyword/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-contact-primary"
+              >
+                🔍 부천시립도서관 도서 검색 ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -1491,6 +1756,9 @@
     let currentCategory = 'all';
     let currentSpecialCategory = 'all';
     let activeNoticeIndex = 0;
+    let currentNoticeCategory = 'all';
+    let currentNoticeQuery = '';
+    let currentNoticePage = 1;
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1501,21 +1769,11 @@
         .replace(/'/g, '&#39;');
     }
 
-    function selectNotice(idx, scrollToDetail) {
-      if (typeof NOTICES === 'undefined' || !NOTICES.length) return;
-      if (idx < 0 || idx >= NOTICES.length) idx = 0;
-      activeNoticeIndex = idx;
-      renderNotices();
-
-      if (scrollToDetail) {
-        const detailEl = document.getElementById('notice-detail-view');
-        if (detailEl) {
-          const rect = detailEl.getBoundingClientRect();
-          if (rect.top < 0 || rect.top > window.innerHeight * 0.75) {
-            detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      }
+    function stripHtml(html) {
+      return String(html || '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function formatNoticeDate(dateVal) {
@@ -1534,18 +1792,174 @@
       }
       return String(dateVal);
     }
-    
+
+    function getFilteredNoticeEntries() {
+      if (typeof NOTICES === 'undefined' || !NOTICES.length) return [];
+      const q = currentNoticeQuery.trim().toLowerCase();
+
+      return NOTICES.map(function (item, idx) {
+        return { item: item, idx: idx };
+      }).filter(function (entry) {
+        const item = entry.item;
+        const matchCat = currentNoticeCategory === 'all' || (item.category || '기타') === currentNoticeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = (
+          String(item.title || '') + ' ' +
+          String(item.category || '') + ' ' +
+          stripHtml(item.content || '')
+        ).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function renderNoticeCategoryFilters() {
+      const container = document.getElementById('notice-cat-filters');
+      if (!container || typeof NOTICES === 'undefined') return;
+
+      const counts = {};
+      const order = [];
+      NOTICES.forEach(function (item) {
+        const cat = (item.category || '기타').trim();
+        if (!counts[cat]) {
+          counts[cat] = 0;
+          order.push(cat);
+        }
+        counts[cat] += 1;
+      });
+
+      const buttons = [
+        '<button type="button" class="notice-filter-btn' + (currentNoticeCategory === 'all' ? ' active' : '') + '" onclick="setNoticeCategory(\'all\')">전체 (' + NOTICES.length + ')</button>'
+      ];
+
+      order.forEach(function (cat) {
+        const activeClass = currentNoticeCategory === cat ? ' active' : '';
+        buttons.push(
+          '<button type="button" class="notice-filter-btn' + activeClass + '" onclick="setNoticeCategory(\'' + escapeHtml(cat).replace(/'/g, '&#39;') + '\')">' +
+            escapeHtml(cat) + ' (' + counts[cat] + ')' +
+          '</button>'
+        );
+      });
+
+      container.innerHTML = buttons.join('');
+    }
+
+    function setNoticeCategory(cat) {
+      currentNoticeCategory = cat;
+      currentNoticePage = 1;
+      const filtered = getFilteredNoticeEntries();
+      if (filtered.length && !filtered.some(function (e) { return e.idx === activeNoticeIndex; })) {
+        activeNoticeIndex = filtered[0].idx;
+      }
+      renderNotices();
+    }
+
+    function onNoticeSearchInput() {
+      const input = document.getElementById('notice-search-input');
+      const clearBtn = document.getElementById('notice-search-clear');
+      currentNoticeQuery = input ? input.value : '';
+      if (clearBtn) {
+        if (currentNoticeQuery.length > 0) {
+          clearBtn.classList.add('visible');
+        } else {
+          clearBtn.classList.remove('visible');
+        }
+      }
+      currentNoticePage = 1;
+      const filtered = getFilteredNoticeEntries();
+      if (filtered.length && !filtered.some(function (e) { return e.idx === activeNoticeIndex; })) {
+        activeNoticeIndex = filtered[0].idx;
+      }
+      renderNotices();
+    }
+
+    function clearNoticeSearch() {
+      const input = document.getElementById('notice-search-input');
+      if (input) input.value = '';
+      onNoticeSearchInput();
+    }
+
+    function resetNoticeFilters() {
+      currentNoticeCategory = 'all';
+      currentNoticeQuery = '';
+      currentNoticePage = 1;
+      const input = document.getElementById('notice-search-input');
+      const clearBtn = document.getElementById('notice-search-clear');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.classList.remove('visible');
+      activeNoticeIndex = 0;
+      renderNotices();
+    }
+
+    function goNoticePage(page) {
+      const filtered = getFilteredNoticeEntries();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / NOTICES_PER_PAGE));
+      if (page < 1) page = 1;
+      if (page > totalPages) page = totalPages;
+      currentNoticePage = page;
+      renderNotices();
+    }
+
+    function selectNotice(idx, scrollToDetail) {
+      if (typeof NOTICES === 'undefined' || !NOTICES.length) return;
+      if (idx < 0 || idx >= NOTICES.length) idx = 0;
+      activeNoticeIndex = idx;
+      renderNotices();
+
+      if (scrollToDetail) {
+        const detailEl = document.getElementById('notice-detail-view');
+        if (detailEl) {
+          const rect = detailEl.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.78) {
+            detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+    }
+
     function renderNotices() {
       const listBox = document.getElementById('notice-list-box');
+      const paginationBox = document.getElementById('notice-pagination');
       const detailView = document.getElementById('notice-detail-view');
       const countSpan = document.getElementById('notice-total-count');
-      if (!listBox || !detailView || typeof NOTICES === 'undefined' || !NOTICES.length) return;
 
-      if (countSpan) {
-        countSpan.textContent = '(' + NOTICES.length + ')';
+      if (!listBox || !detailView) return;
+
+      if (typeof NOTICES === 'undefined' || !NOTICES.length) {
+        if (countSpan) countSpan.textContent = '(0)';
+        listBox.innerHTML = '<div class="notice-empty-state">등록된 공지사항이 없습니다.</div>';
+        if (paginationBox) paginationBox.innerHTML = '';
+        detailView.innerHTML = '';
+        return;
       }
 
-      listBox.innerHTML = NOTICES.map(function (item, idx) {
+      renderNoticeCategoryFilters();
+
+      const filtered = getFilteredNoticeEntries();
+      if (countSpan) {
+        countSpan.textContent = '(' + filtered.length + ')';
+      }
+
+      if (!filtered.length) {
+        listBox.innerHTML =
+          '<div class="notice-empty-state">' +
+            '조건에 맞는 공지사항이 없습니다.<br />' +
+            '<button type="button" onclick="resetNoticeFilters()">전체 보기</button>' +
+          '</div>';
+        if (paginationBox) paginationBox.innerHTML = '';
+        detailView.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / NOTICES_PER_PAGE));
+      if (currentNoticePage > totalPages) currentNoticePage = totalPages;
+
+      const startIdx = (currentNoticePage - 1) * NOTICES_PER_PAGE;
+      const pageEntries = filtered.slice(startIdx, startIdx + NOTICES_PER_PAGE);
+
+      listBox.innerHTML = pageEntries.map(function (entry) {
+        const item = entry.item;
+        const idx = entry.idx;
         const isActive = idx === activeNoticeIndex;
         const catBadge = item.category
           ? '<span class="notice-cat-badge">' + escapeHtml(item.category) + '</span>'
@@ -1575,7 +1989,36 @@
         );
       }).join('');
 
-      const current = NOTICES[activeNoticeIndex] || NOTICES[0];
+      // 페이지 번호 5개씩 묶음 표시
+      if (paginationBox) {
+        const groupStart = Math.floor((currentNoticePage - 1) / NOTICE_PAGE_BUTTONS) * NOTICE_PAGE_BUTTONS + 1;
+        const groupEnd = Math.min(groupStart + NOTICE_PAGE_BUTTONS - 1, totalPages);
+        const pBtns = [];
+
+        pBtns.push(
+          '<button type="button" class="page-btn" aria-label="이전 페이지" ' +
+          (currentNoticePage <= 1 ? 'disabled' : 'onclick="goNoticePage(' + (currentNoticePage - 1) + ')"') +
+          '>‹</button>'
+        );
+
+        for (let p = groupStart; p <= groupEnd; p++) {
+          pBtns.push(
+            '<button type="button" class="page-btn' + (p === currentNoticePage ? ' active' : '') + '" ' +
+            (p === currentNoticePage ? 'aria-current="page"' : 'onclick="goNoticePage(' + p + ')"') +
+            '>' + p + '</button>'
+          );
+        }
+
+        pBtns.push(
+          '<button type="button" class="page-btn" aria-label="다음 페이지" ' +
+          (currentNoticePage >= totalPages ? 'disabled' : 'onclick="goNoticePage(' + (currentNoticePage + 1) + ')"') +
+          '>›</button>'
+        );
+
+        paginationBox.innerHTML = pBtns.join('');
+      }
+
+      const current = NOTICES[activeNoticeIndex] || filtered[0].item;
       const detailCat = current.category
         ? '<span class="notice-cat-badge">' + escapeHtml(current.category) + '</span>'
         : '';
