@@ -6,6 +6,7 @@
  *  {
  *    category: "프로그램",
  *    pinned: false,
+ *    isNew: true, // true 이면 제목 옆에 빨간색 '★ NEW' 배지 표시 (끄려면 false)
  *    date: "2026.12.10",
  *    title: "새 공지 제목을 입력하세요",
  *    content: `
@@ -27,6 +28,7 @@ const NOTICES = [
   {
     category: "이벤트",
     pinned: false,
+    isNew: true,
     date: "2026.12.31",
     title: "[새해맞이 이벤트] 책 속에서 찾은 새해 행운! 신년운 뽑기 & 작은 선물",
     content: `
@@ -79,13 +81,14 @@ const NOTICES = [
   {
     category: "알림",
     pinned: false,
+    isNew: true,
     date: "2026.12.30",
-    title: "[2027년 1월 온라인 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
+    title: "[2027년 1월 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
           <p style="margin: 0 0 12px; word-break: keep-all;">
-            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 온라인 북큐레이션</strong>을 오픈합니다.<br>
+            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 북큐레이션</strong>을 오픈합니다.<br>
             짧은 영상 대신 책장을 넘기며 차근차근 내 것으로 만드는 <strong>뜻밖의 스킬 도서 26권</strong>을 만나보세요!
           </p>
           <ul class="notice-list">
@@ -111,7 +114,7 @@ const NOTICES = [
           <div class="notice-poster-wrap">
             <img
               src="./img/curation_2027_01.jpg"
-              alt="2027년 1월 온라인 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
+              alt="2027년 1월 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
               class="notice-poster-img"
             />
           </div>
@@ -122,6 +125,7 @@ const NOTICES = [
   {
     category: "프로그램",
     pinned: false,
+    isNew: false,
     date: "2026.12.23",
     title: "[겨울방학 재능기부] 초등 3~6학년 인기 보드게임 교실 모집",
     content: `
@@ -175,6 +179,7 @@ const NOTICES = [
   {
     category: "알림",
     pinned: true,
+    isNew: false,
     date: "2026.12.16",
     title: "휴관에 따른 임시 도서관(본관 1층 미래성장소) 운영 안내",
     content: `
@@ -210,6 +215,7 @@ const NOTICES = [
   {
     category: "동아리",
     pinned: false,
+    isNew: false,
     date: "2026.12.10",
     title: "독서동아리 모집 및 1~3월 선정도서 안내",
     content: `
@@ -238,6 +244,7 @@ const NOTICES = [
   {
     category: "이벤트",
     pinned: false,
+    isNew: false,
     date: "2026.12.02",
     title: "[부천시도서관] 연말 연체풀고 바로대출",
     content: `
@@ -269,6 +276,7 @@ const NOTICES = [
   {
     category: "알림",
     pinned: false,
+    isNew: false,
     date: "2026.12.01",
     title: "별관 시설 공사에 따른 임시 휴관 및 대출·반납 안내",
     content: `
