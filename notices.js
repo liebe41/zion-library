@@ -28,12 +28,12 @@ const NOTICES = [
     category: "알림",
     pinned: false,
     date: "2026.12.30",
-    title: "[2027년 1월 온라인 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
+    title: "[2027년 1월 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
           <p style="margin: 0 0 12px; word-break: keep-all;">
-            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 온라인 북큐레이션</strong>을 오픈합니다.<br>
+            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 북큐레이션</strong>을 오픈합니다.<br>
             짧은 영상 대신 책장을 넘기며 차근차근 내 것으로 만드는 <strong>뜻밖의 스킬 도서 26권</strong>을 만나보세요!
           </p>
           <ul class="notice-list">
@@ -59,7 +59,7 @@ const NOTICES = [
           <div class="notice-poster-wrap">
             <img
               src="./img/curation_2027_01.jpg"
-              alt="2027년 1월 온라인 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
+              alt="2027년 1월 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
               class="notice-poster-img"
             />
           </div>
