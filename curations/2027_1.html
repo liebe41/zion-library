@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>시온열린작은도서관 · 2027년 1월 북큐레이션</title>
-  <meta name="description" content="영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감 — 시온열린작은도서관 2027년 1월 북큐레이션 26선" />
+  <title>시온열린작은도서관 · 2027년 1월 온라인 북큐레이션</title>
+  <meta name="description" content="영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감 — 시온열린작은도서관 2027년 1월 온라인 북큐레이션 26선" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3A3D'/%3E%3Cpath d='M16 20c6-3 12-2 16 2 4-4 10-5 16-2v24c-6-3-12-2-16 2-4-4-10-5-16-2V20z' fill='%23ffffff'/%3E%3Cpath d='M32 22v24' stroke='%231F3A3D' stroke-width='2.5'/%3E%3Cpath d='M38 19v13l4-3 4 3V19z' fill='%23D97757'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS CDN -->
@@ -85,21 +85,21 @@
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
       <div class="max-w-3xl">
-        <!-- 홈으로 돌아가기 -->
+        <!-- 큐레이션 목록으로 돌아가기 -->
         <div class="mb-4">
           <a
-            href="../index.html#curation"
+            href="../index.html?tab=curation#curation"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white border border-stone-200/90 text-xs font-semibold text-slate-700 hover:text-forest shadow-2xs transition-colors"
           >
             <span aria-hidden="true">←</span>
-            <span>시온열린작은도서관 홈으로</span>
+            <span>북큐레이션 목록으로</span>
           </a>
         </div>
 
         <!-- 상단 배지 -->
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-2xs text-xs sm:text-sm font-semibold text-forest mb-5">
           <span class="w-2 h-2 rounded-full bg-coral"></span>
-          <span>시온열린작은도서관 · 2027년 1월 북큐레이션</span>
+          <span>시온열린작은도서관 · 2027년 1월 온라인 북큐레이션</span>
         </div>
 
         <!-- 메인 타이틀 & 서브 타이틀 -->
@@ -220,9 +220,9 @@
   </section>
 
   <!-- ==================== 3. 도서 카드 그리드 ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <!-- 그리드 컨테이너 (모바일 1열, 태블릿 2열, 데스크톱 3열) -->
-    <div id="book-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-5 sm:py-10">
+    <!-- 그리드 컨테이너 (모바일·태블릿 2열, 데스크톱 3열) -->
+    <div id="book-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
       <!-- JavaScript로 도서 카드 렌더링 -->
     </div>
 
@@ -250,7 +250,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1">
         <p class="text-sm font-bold text-forest">
-          시온열린작은도서관 · 2027년 1월 북큐레이션 (주제: 배움)
+          시온열린작은도서관 · 2027년 1월 온라인 북큐레이션 (주제: 배움)
         </p>
         <p class="text-xs text-slate-500 keep-all">
           도서 소장 및 대출 가능 여부는 부천시립도서관 검색 화면에서 실시간으로 확인하실 수 있습니다.
@@ -258,10 +258,10 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <a
-          href="../index.html#curation"
+          href="../index.html?tab=curation#curation"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-light hover:bg-forest text-forest hover:text-white text-xs font-semibold transition-colors"
         >
-          <span>← 도서관 홈으로</span>
+          <span>← 북큐레이션 목록으로</span>
         </a>
         <a
           href="#top"
@@ -297,10 +297,20 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <p class="text-[11px] font-bold tracking-wide text-forest/80 uppercase mb-2">
+        <p id="modal-kicker" class="text-[11px] font-bold tracking-wide text-forest/80 uppercase mb-2">
           🎲 오늘의 뜻밖의 스킬 추천
         </p>
         <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="modal-cover-wrap" class="hidden mt-3 flex justify-center">
+          <img
+            id="modal-cover-img"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+            class="h-44 w-auto max-w-[70%] object-contain rounded-md shadow-md border border-black/5 bg-white"
+            onerror="document.getElementById('modal-cover-wrap').classList.add('hidden');"
+          />
+        </div>
       </div>
 
       <!-- 모달 본문 -->
@@ -343,9 +353,11 @@
     const BCL_SEARCH_URL = 'https://alpasq.bcl.go.kr/search/keyword/';
 
     /**
-     * [2027년 1월 북큐레이션 수록 도서 목록 — 총 26권]
-     * - 추후 도서 표지 이미지를 연결하려면 각 객체의 `coverUrl`에 이미지 URL을 입력하세요.
-     * - `coverUrl`이 비어 있거나 로드에 실패하면 영역별 디자인 헤더가 자동으로 표시됩니다.
+     * [2027년 1월 온라인 북큐레이션 수록 도서 목록 — 총 26권]
+     * - 표지 이미지 넣는 법: 각 도서의 `coverUrl: ''` 작은따옴표 사이에 주소를 넣으세요.
+     *   · 외부 URL 예시: coverUrl: 'https://image.aladin.co.kr/product/.../cover500/....jpg'
+     *   · img 폴더 업로드 시 예시: coverUrl: '../img/2027_01_book01.jpg'
+     * - `coverUrl`이 비어 있거나 로드에 실패하면 세로형 기본 북자켓이 자동으로 표시됩니다.
      */
     const BOOKS = [
       // ==================== 일반 · 청소년 (16권) ====================
@@ -755,58 +767,72 @@
       });
     }
 
-    // 도서 카드 상단 북커버 영역 HTML 생성
+    // 도서 카드 상단 북커버 영역 HTML 생성 (세로형 표지 이미지 자리)
     function buildCardHeaderHtml(book) {
       const theme = CATEGORY_THEMES[book.category] || CATEGORY_THEMES['두뇌·이색스킬'];
       const targetBadge = getTargetBadge(book.target);
+      const coverUrl = (book.coverUrl || '').trim();
+      const numLabel = String(book.id).padStart(2, '0');
 
-      const fallbackVisual = `
-        <div class="relative h-28 bg-gradient-to-br ${theme.gradient} cover-pattern px-5 py-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${targetBadge.className}">
-              ${targetBadge.label}
-            </span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/85 text-slate-700 border border-white">
-              ${escapeHtml(book.subCategory)}
-            </span>
-          </div>
-          <div class="flex items-end justify-between">
-            <span class="text-xs font-bold tracking-tight ${theme.accentText} opacity-85">
-              ${escapeHtml(book.category)}
-            </span>
-            <div class="w-10 h-10 rounded-xl ${theme.iconBg} shadow-2xs flex items-center justify-center">
-              ${theme.iconSvg}
-            </div>
-          </div>
+      const badgeRow = `
+        <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3">
+          <span class="inline-flex items-center px-1.5 py-0.5 sm:px-2.5 rounded-full text-[9.5px] sm:text-[11px] font-bold border whitespace-nowrap ${targetBadge.className}">
+            ${targetBadge.label}
+          </span>
+          <span class="inline-flex items-center px-1.5 py-0.5 sm:px-2.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-white/85 text-slate-700 border border-white truncate max-w-[54%]">
+            ${escapeHtml(book.subCategory)}
+          </span>
         </div>
       `;
 
-      // coverUrl이 설정되어 있으면 <img>를 렌더링하고, 로드 실패 시 fallbackVisual로 자동 전환
-      if (book.coverUrl && book.coverUrl.trim() !== '') {
-        return `
-          <div class="relative h-44 bg-stone-100 overflow-hidden">
+      // 세로형 기본 미니 북자켓 (표지 URL이 비어 있거나 로드 실패 시 자동 표시)
+      const fallbackJacket = `
+        <div class="aspect-[2/3] h-full rounded-md bg-white/90 border border-white shadow-sm flex flex-col items-center justify-between p-2 sm:p-3 text-center">
+          <span class="text-[9px] sm:text-[10px] font-bold ${theme.accentText} opacity-65 tabular-nums">${numLabel}</span>
+          <div class="flex flex-col items-center gap-1 sm:gap-1.5 min-w-0 w-full">
+            <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl ${theme.iconBg} flex items-center justify-center shrink-0">
+              ${theme.iconSvg}
+            </div>
+            <span class="text-[9.5px] sm:text-[11px] font-bold ${theme.accentText} leading-tight line-clamp-2 keep-all w-full">
+              ${escapeHtml(book.subCategory)}
+            </span>
+          </div>
+          <span class="text-[8.5px] sm:text-[9.5px] font-medium text-slate-400 truncate w-full">${escapeHtml(book.category)}</span>
+        </div>
+      `;
+
+      // coverUrl이 설정되어 있으면 실제 표지(세로 비율 유지·잘림 없음) 표시, 실패 시 기본 자켓 자동 전환
+      const coverSlot = coverUrl
+        ? `
+          <div class="h-32 sm:h-48 flex items-center justify-center">
             <img
-              src="${escapeHtml(book.coverUrl)}"
+              src="${escapeHtml(coverUrl)}"
               alt="${escapeHtml(book.title)} 표지"
-              class="w-full h-full object-cover"
-              onerror="this.parentElement.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackVisual)}')"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              class="h-full w-auto max-w-[85%] object-contain rounded-md shadow-md border border-black/5 bg-white"
+              onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';}"
             />
-            <div class="absolute top-3 left-3 flex items-center gap-1.5">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-2xs ${targetBadge.className}">
-                ${targetBadge.label}
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 text-slate-700 shadow-2xs">
-                ${escapeHtml(book.subCategory)}
-              </span>
+            <div class="h-full items-center justify-center" style="display:none;">
+              ${fallbackJacket}
             </div>
           </div>
+        `
+        : `
+          <div class="h-32 sm:h-48 flex items-center justify-center">
+            ${fallbackJacket}
+          </div>
         `;
-      }
 
-      return fallbackVisual;
+      return `
+        <div class="relative bg-gradient-to-br ${theme.gradient} cover-pattern px-2 pt-2 pb-2.5 sm:px-4 sm:pt-3 sm:pb-4 border-b border-black/[0.04]">
+          ${badgeRow}
+          ${coverSlot}
+        </div>
+      `;
     }
 
-    // 도서 카드 그리드 렌더링
+    // 도서 카드 그리드 렌더링 (모바일 2열 컴팩트 · 데스크톱 3열)
     function renderBooks() {
       const grid = document.getElementById('book-grid');
       const emptyState = document.getElementById('empty-state');
@@ -827,49 +853,59 @@
           const searchUrl = getSearchUrl(book.searchKeyword);
           const tagsHtml = book.tags
             .map(
-              (tag) =>
-                `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-slate-600">${escapeHtml(tag)}</span>`
+              (tag, idx) =>
+                `<span class="${idx >= 2 ? 'hidden sm:inline-block' : 'inline-block'} px-1.5 sm:px-2 py-0.5 rounded-md text-[9.5px] sm:text-[11px] font-medium bg-stone-100 text-slate-600">${escapeHtml(tag)}</span>`
             )
             .join('');
 
           return `
-            <article class="group flex flex-col bg-white rounded-2xl border border-stone-200/90 shadow-[0_2px_8px_rgba(31,58,61,0.03)] hover:shadow-[0_10px_24px_rgba(31,58,61,0.08)] hover:border-stone-300/90 transition-all duration-200 overflow-hidden">
-              <!-- 북커버 헤더 -->
-              ${buildCardHeaderHtml(book)}
+            <article class="group flex flex-col bg-white rounded-xl sm:rounded-2xl border border-stone-200/90 shadow-[0_2px_8px_rgba(31,58,61,0.03)] hover:shadow-[0_10px_24px_rgba(31,58,61,0.08)] hover:border-stone-300/90 transition-all duration-200 overflow-hidden">
+              <!-- 클릭 시 상세 모달 열기 (모바일에서도 전문 확인 가능) -->
+              <div
+                role="button"
+                tabindex="0"
+                onclick="openBookById(${book.id})"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookById(${book.id});}"
+                class="flex-1 flex flex-col cursor-pointer"
+              >
+                <!-- 북커버 헤더 -->
+                ${buildCardHeaderHtml(book)}
 
-              <!-- 본문 -->
-              <div class="flex-1 flex flex-col p-5">
-                <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug keep-all group-hover:text-forest transition-colors">
-                  ${escapeHtml(book.title)}
-                </h2>
+                <!-- 본문 -->
+                <div class="flex-1 flex flex-col px-2.5 pt-2.5 pb-1 sm:px-5 sm:pt-5 sm:pb-2">
+                  <h2 class="text-[12.5px] sm:text-base lg:text-[17px] font-bold text-slate-900 leading-snug keep-all line-clamp-2 sm:line-clamp-none group-hover:text-forest transition-colors">
+                    ${escapeHtml(book.title)}
+                  </h2>
 
-                ${
-                  book.author
-                    ? `<p class="mt-1 text-xs font-medium text-slate-500">${escapeHtml(book.author)}</p>`
-                    : ''
-                }
+                  ${
+                    book.author
+                      ? `<p class="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs font-medium text-slate-500 truncate">${escapeHtml(book.author)}</p>`
+                      : ''
+                  }
 
-                <p class="mt-3 text-[13.5px] text-slate-600 leading-relaxed keep-all flex-1">
-                  ${escapeHtml(book.description)}
-                </p>
+                  <p class="mt-1.5 sm:mt-3 text-[11px] sm:text-[13.5px] text-slate-600 leading-snug sm:leading-relaxed keep-all line-clamp-3 sm:line-clamp-none flex-1">
+                    ${escapeHtml(book.description)}
+                  </p>
 
-                <!-- 해시태그 -->
-                <div class="mt-4 flex flex-wrap gap-1.5">
-                  ${tagsHtml}
+                  <!-- 해시태그 (모바일은 2개까지 간결 노출, PC 전체 노출) -->
+                  <div class="mt-2 sm:mt-4 flex flex-wrap gap-1 sm:gap-1.5">
+                    ${tagsHtml}
+                  </div>
                 </div>
+              </div>
 
-                <!-- 하단 도서관 검색 버튼 -->
-                <div class="mt-4 pt-3.5 border-t border-stone-100">
-                  <a
-                    href="${searchUrl}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest-light hover:bg-forest text-forest hover:text-white text-xs sm:text-sm font-semibold transition-colors"
-                  >
-                    <span>부천시립도서관 검색</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
+              <!-- 하단 도서관 검색 버튼 -->
+              <div class="px-2.5 pb-2.5 pt-2 sm:px-5 sm:pb-5 sm:pt-3.5 mt-1 sm:mt-2 border-t border-stone-100">
+                <a
+                  href="${searchUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-2 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl bg-forest-light hover:bg-forest text-forest hover:text-white text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-colors"
+                >
+                  <span class="sm:hidden">도서관 검색</span>
+                  <span class="hidden sm:inline">부천시립도서관 검색</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </article>
           `;
@@ -895,20 +931,18 @@
       });
     }
 
-    // 랜덤 도서 1권 뽑기 및 모달 표시
-    function openRandomModal() {
-      let pool = BOOKS;
-      if (BOOKS.length > 1 && state.lastRandomId !== null) {
-        pool = BOOKS.filter((b) => b.id !== state.lastRandomId);
-      }
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      state.lastRandomId = picked.id;
-
+    // 도서 모달 표시 (랜덤 추천 / 카드 상세 보기 공용)
+    function openBookModal(picked, isRandom) {
       const theme = CATEGORY_THEMES[picked.category] || CATEGORY_THEMES['두뇌·이색스킬'];
       const targetBadge = getTargetBadge(picked.target);
 
       const headerVisual = document.getElementById('modal-header-visual');
       headerVisual.className = `relative p-5 bg-gradient-to-br ${theme.gradient} cover-pattern`;
+
+      const kickerEl = document.getElementById('modal-kicker');
+      if (kickerEl) {
+        kickerEl.textContent = isRandom ? '🎲 오늘의 뜻밖의 스킬 추천' : '📖 도서 상세 소개';
+      }
 
       document.getElementById('modal-badges').innerHTML = `
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${targetBadge.className}">
@@ -918,6 +952,21 @@
           ${escapeHtml(picked.category)} · ${escapeHtml(picked.subCategory)}
         </span>
       `;
+
+      const coverWrap = document.getElementById('modal-cover-wrap');
+      const coverImg = document.getElementById('modal-cover-img');
+      const coverUrl = (picked.coverUrl || '').trim();
+      if (coverWrap && coverImg) {
+        if (coverUrl) {
+          coverImg.src = coverUrl;
+          coverImg.alt = picked.title + ' 표지';
+          coverWrap.classList.remove('hidden');
+        } else {
+          coverImg.removeAttribute('src');
+          coverImg.alt = '';
+          coverWrap.classList.add('hidden');
+        }
+      }
 
       document.getElementById('modal-book-title').textContent = picked.title;
 
@@ -940,9 +989,31 @@
 
       document.getElementById('modal-search-link').href = getSearchUrl(picked.searchKeyword);
 
+      const pickAgainBtn = document.getElementById('btn-pick-again');
+      if (pickAgainBtn) {
+        pickAgainBtn.classList.toggle('hidden', !isRandom);
+      }
+
       const modal = document.getElementById('random-modal');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    }
+
+    // 특정 도서 카드를 클릭해 상세 모달 열기
+    function openBookById(id) {
+      const book = BOOKS.find((b) => b.id === id);
+      if (book) openBookModal(book, false);
+    }
+
+    // 랜덤 도서 1권 뽑기 및 모달 표시
+    function openRandomModal() {
+      let pool = BOOKS;
+      if (BOOKS.length > 1 && state.lastRandomId !== null) {
+        pool = BOOKS.filter((b) => b.id !== state.lastRandomId);
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      state.lastRandomId = picked.id;
+      openBookModal(picked, true);
     }
 
     function closeRandomModal() {
