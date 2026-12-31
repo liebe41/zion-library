@@ -218,7 +218,7 @@
       z-index: 1;
     }
 
-    /* 배너 2: 온라인 북큐레이션 (인디고 네이비) */
+    /* 배너 2: 북큐레이션 (인디고 네이비) */
     .banner-curation {
       background: linear-gradient(135deg, #16233b 0%, #1f3356 55%, #2b4570 100%);
     }
@@ -953,7 +953,7 @@
     }
 
     /* =========================================================================
-       6. 탭 2: 온라인 북큐레이션 카드뉴스형 디자인 (대표 가로형 + 2열 그리드)
+       6. 탭 2: 북큐레이션 카드뉴스형 디자인 (대표 가로형 + 2열 그리드)
        ========================================================================= */
     .curation-card-grid {
       display: grid;
@@ -1264,7 +1264,7 @@
         📢 공지사항
       </button>
       <button type="button" role="tab" aria-selected="false" id="curation" class="folder-tab" onclick="activateTab('curation')">
-        📚 온라인 북큐레이션
+        📚 북큐레이션
       </button>
       <button type="button" role="tab" aria-selected="false" id="map" class="folder-tab" onclick="activateTab('map')">
         📍 임시도서관 오는 법
@@ -1338,7 +1338,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!--  TAB 2: 📚 온라인 북큐레이션 (카드뉴스형 그리드)                       -->
+      <!--  TAB 2: 📚 북큐레이션 (카드뉴스형 그리드)                       -->
       <!-- =================================================================== -->
       <section id="panel-curation" role="tabpanel" class="tab-panel">
         <div class="hero-banner banner-curation">
@@ -1356,7 +1356,7 @@
 
           <div class="hero-content hero-content-with-art">
             <div class="hero-top-row">
-              <span class="hero-badge">📚 온라인 북큐레이션</span>
+              <span class="hero-badge">📚 북큐레이션</span>
               <h2 class="hero-title">매달 새로 만나는 사서의 추천 도서</h2>
             </div>
           </div>
@@ -1696,7 +1696,7 @@
     }
 
     /* =========================================================================
-       TAB 2: 온라인 북큐레이션 카드뉴스형 렌더링 (curations.js)
+       TAB 2: 북큐레이션 카드뉴스형 렌더링 (curations.js)
        ========================================================================= */
     function getFilteredCurations() {
       if (typeof CURATIONS === 'undefined' || !CURATIONS.length) return [];
