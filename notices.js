@@ -25,15 +25,67 @@
 
 const NOTICES = [
   {
+    category: "이벤트",
+    pinned: false,
+    date: "2026.12.31",
+    title: "[새해맞이 이벤트] 책 속에서 찾은 새해 행운! 신년운 뽑기 & 작은 선물",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 14px; word-break: keep-all;">
+            새해를 맞아 시온열린작은도서관에서 <strong>책 속에서 찾은 새해 행운! 신년운 뽑기 &amp; 작은 선물 이벤트</strong>를 진행합니다.<br>
+            <strong style="color:#dc2626;">2027년 1월 4일부터 선착순 100명</strong>을 대상으로 진행되며, <strong>대출 · 반납 · 상호대차</strong> 이용객 모두 참여 가능합니다!
+          </p>
+          <ul class="notice-list">
+            <li><strong>기간:</strong> 2027.01.04 ~ 선착순 100명 소진 시까지</li>
+            <li><strong>대상:</strong> 도서 대출 · 반납 · 상호대차 이용객 누구나</li>
+            <li><strong>장소:</strong> 시온열린 임시 도서관 (시온고 본관 1층 미래성장소)</li>
+            <li><strong>참여 방법:</strong><br>
+              1) 도서관 이용 (도서 대출 · 반납 · 상호대차)<br>
+              2) 기계 돌려 뽑기 (기계를 돌려 신년운 뽑기)<br>
+              3) 작은 선물 받기 (글귀와 어울리는 작은 선물 증정)
+            </li>
+            <li><strong>선물 안내:</strong> 사탕 · 비타민 · 필기구 · 핫팩 · 책갈피 등 '작은 선물' 증정 <span style="font-size: 13.5px; color: #64748b;">(소진 시 마감)</span></li>
+            <li><strong>문의:</strong> 시온열린작은도서관 (032-340-0194)</li>
+          </ul>
+          <div class="contact-buttons" style="margin: 14px 0 4px;">
+            <button
+              type="button"
+              class="btn-contact-secondary"
+              onclick="activateTab('map')"
+            >
+              📍 시온열린 임시도서관 오는 길
+            </button>
+            <a
+              href="https://alpasq.bcl.go.kr/search/keyword/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contact-primary"
+            >
+              🔍 부천시립도서관 도서 검색 ↗
+            </a>
+          </div>
+          <div class="notice-poster-wrap">
+            <img
+              src="./img/newyear_event_2027.jpg"
+              alt="2027 새해맞이 도서관 이벤트 - 책 속에서 찾은 새해 행운! 신년운 뽑기 및 작은 선물 이벤트"
+              class="notice-poster-img"
+            />
+          </div>
+        </article>
+      </div>
+    `
+  },
+  {
     category: "알림",
     pinned: false,
     date: "2026.12.30",
-    title: "[2027년 1월 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
+    title: "[2027년 1월 온라인 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
     content: `
       <div class="notice-detail-stack">
         <article class="notice-card">
           <p style="margin: 0 0 12px; word-break: keep-all;">
-            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 북큐레이션</strong>을 오픈합니다.<br>
+            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 온라인 북큐레이션</strong>을 오픈합니다.<br>
             짧은 영상 대신 책장을 넘기며 차근차근 내 것으로 만드는 <strong>뜻밖의 스킬 도서 26권</strong>을 만나보세요!
           </p>
           <ul class="notice-list">
@@ -59,7 +111,7 @@ const NOTICES = [
           <div class="notice-poster-wrap">
             <img
               src="./img/curation_2027_01.jpg"
-              alt="2027년 1월 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
+              alt="2027년 1월 온라인 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
               class="notice-poster-img"
             />
           </div>
