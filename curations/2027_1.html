@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시온열린작은도서관 · 2027년 1월 온라인 북큐레이션</title>
+  <meta name="description" content="영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감 — 시온열린작은도서관 2027년 1월 온라인 북큐레이션 26선" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3A3D'/%3E%3Cpath d='M16 20c6-3 12-2 16 2 4-4 10-5 16-2v24c-6-3-12-2-16 2-4-4-10-5-16-2V20z' fill='%23ffffff'/%3E%3Cpath d='M32 22v24' stroke='%231F3A3D' stroke-width='2.5'/%3E%3Cpath d='M38 19v13l4-3 4 3V19z' fill='%23D97757'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pretendard & Noto Sans KR Webfonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FBFBF9',
+            forest: {
+              DEFAULT: '#1F3A3D',
+              dark: '#162B2D',
+              light: '#EBF2F2',
+            },
+            coral: {
+              DEFAULT: '#D97757',
+              dark: '#C06142',
+              light: '#FDF2EE',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FBFBF9;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 카드 상단 북커버 패턴 오버레이 */
+    .cover-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    /* 모달 등장 애니메이션 */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+    /* 2줄 말줄임 방지 및 깔끔한 줄바꿈 */
+    .keep-all {
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-coral-light selection:text-forest">
+
+  <!-- ==================== 1. 히어로 헤더 ==================== -->
+  <header id="top" class="relative overflow-hidden bg-gradient-to-b from-[#F3F6F5] via-[#F8F9F7] to-[#FBFBF9] border-b border-stone-200/80">
+    <!-- 은은한 배경 장식 -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1F3A3D]/[0.04] blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#D97757]/[0.06] blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <div class="max-w-3xl">
+        <!-- 홈으로 돌아가기 -->
+        <div class="mb-4">
+          <a
+            href="../index.html#curation"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white border border-stone-200/90 text-xs font-semibold text-slate-700 hover:text-forest shadow-2xs transition-colors"
+          >
+            <span aria-hidden="true">←</span>
+            <span>시온열린작은도서관 홈으로</span>
+          </a>
+        </div>
+
+        <!-- 상단 배지 -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-2xs text-xs sm:text-sm font-semibold text-forest mb-5">
+          <span class="w-2 h-2 rounded-full bg-coral"></span>
+          <span>시온열린작은도서관 · 2027년 1월 온라인 북큐레이션</span>
+        </div>
+
+        <!-- 메인 타이틀 & 서브 타이틀 -->
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-forest tracking-tight leading-tight keep-all">
+          영상 말고 활자로 배웁니다
+        </h1>
+        <p class="mt-2.5 text-base sm:text-lg font-semibold text-coral keep-all">
+          뜻밖의 스킬 도감 — 책장을 넘기면 시작되는 나만의 새해 능력치
+        </p>
+
+        <!-- 소개 문구 -->
+        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed keep-all">
+          짧은 영상으로 빠르게 훑어보던 기술들, 올 1월엔 책장을 넘기며 차근차근 내 것으로 만들어 볼까요?
+          스포츠·공예·예술부터 마술·암호·생존까지, 의외의 능력치를 길러주는 26권의 책을 소개합니다.
+        </p>
+
+        <!-- 히어로 액션 버튼 -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            id="btn-random-pick"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest hover:bg-forest-dark active:scale-[0.98] text-white text-sm sm:text-base font-semibold shadow-sm transition-all"
+          >
+            <span aria-hidden="true">🎲</span>
+            <span>오늘의 뜻밖의 스킬 랜덤 추천</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 이용 안내 바 -->
+      <div class="mt-7 flex items-start sm:items-center gap-2.5 px-4 py-3 rounded-xl bg-white/90 border border-stone-200/90 text-xs sm:text-sm text-slate-600 shadow-2xs">
+        <svg class="w-4 h-4 text-forest shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="keep-all">
+          각 도서의 <strong class="font-semibold text-forest">[부천시립도서관 검색]</strong> 버튼을 누르면 소장 현황 확인 및 상호대차 신청 페이지로 연결됩니다.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 상단 고정(Sticky) 필터 바 ==================== -->
+  <section aria-label="도서 필터 및 검색" class="sticky top-0 z-30 bg-[#FBFBF9]/95 backdrop-blur-md border-b border-stone-200/90 shadow-[0_2px_10px_rgba(31,58,61,0.04)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+      <!-- 상단 행: 대상 탭 + 실시간 검색창 -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- 대상 탭 -->
+        <div class="inline-flex p-1 rounded-xl bg-stone-200/70 self-start w-full sm:w-auto" role="tablist" aria-label="이용 대상 선택">
+          <button
+            type="button"
+            role="tab"
+            data-target="all"
+            aria-selected="true"
+            class="target-tab flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-forest text-white shadow-2xs"
+          >
+            전체 (26)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-target="general"
+            aria-selected="false"
+            class="target-tab flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900"
+          >
+            일반 · 청소년 (16)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-target="children"
+            aria-selected="false"
+            class="target-tab flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900"
+          >
+            어린이 (10)
+          </button>
+        </div>
+
+        <!-- 실시간 검색 입력창 -->
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="도서명, 분야, 해시태그 검색..."
+            aria-label="도서명, 분야, 해시태그 검색"
+            class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-stone-300/90 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- 하단 행: 영역 필터 칩 + 결과 카운트 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="영역 필터">
+          <button type="button" data-category="전체" class="cat-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-coral text-white shadow-2xs">
+            전체
+          </button>
+          <button type="button" data-category="스포츠·아웃도어" class="cat-chip px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-slate-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50">
+            스포츠·아웃도어
+          </button>
+          <button type="button" data-category="공예·생활" class="cat-chip px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-slate-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50">
+            공예·생활
+          </button>
+          <button type="button" data-category="소통·예술" class="cat-chip px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-slate-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50">
+            소통·예술
+          </button>
+          <button type="button" data-category="두뇌·이색스킬" class="cat-chip px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-slate-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50">
+            두뇌·이색스킬
+          </button>
+        </div>
+
+        <p id="result-count" class="text-xs font-medium text-slate-500">
+          총 <strong class="text-forest font-bold">26</strong>권 표시 중
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 도서 카드 그리드 ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- 그리드 컨테이너 (모바일 1열, 태블릿 2열, 데스크톱 3열) -->
+    <div id="book-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- JavaScript로 도서 카드 렌더링 -->
+    </div>
+
+    <!-- 검색 결과 없음 상태 -->
+    <div id="empty-state" class="hidden text-center py-20 px-4">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-center text-slate-400">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <p class="text-base font-bold text-slate-800">조건에 맞는 도서를 찾지 못했습니다.</p>
+      <p class="text-sm text-slate-500 mt-1">검색어나 필터 조건을 변경해 보세요.</p>
+      <button
+        id="btn-reset-filters"
+        type="button"
+        class="mt-5 px-4 py-2 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark transition-colors"
+      >
+        전체 도서 다시 보기
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 4. 푸터 ==================== -->
+  <footer class="bg-white border-t border-stone-200/90 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-forest">
+          시온열린작은도서관 · 2027년 1월 온라인 북큐레이션 (주제: 배움)
+        </p>
+        <p class="text-xs text-slate-500 keep-all">
+          도서 소장 및 대출 가능 여부는 부천시립도서관 검색 화면에서 실시간으로 확인하실 수 있습니다.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="../index.html#curation"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-light hover:bg-forest text-forest hover:text-white text-xs font-semibold transition-colors"
+        >
+          <span>← 도서관 홈으로</span>
+        </a>
+        <a
+          href="#top"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-slate-700 text-xs font-semibold transition-colors"
+        >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+          <span>맨 위로</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. 랜덤 추천 모달 ==================== -->
+  <div
+    id="random-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-book-title"
+  >
+    <div class="modal-animate bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-stone-200">
+      <!-- 모달 상단 컬러 헤더 (JS 렌더링) -->
+      <div id="modal-header-visual" class="relative p-5">
+        <button
+          id="btn-close-modal"
+          type="button"
+          class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-600 flex items-center justify-center shadow-2xs transition-colors"
+          aria-label="모달 닫기"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <p class="text-[11px] font-bold tracking-wide text-forest/80 uppercase mb-2">
+          🎲 오늘의 뜻밖의 스킬 추천
+        </p>
+        <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- 모달 본문 -->
+      <div class="p-5 sm:p-6">
+        <h2 id="modal-book-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug keep-all"></h2>
+        <p id="modal-book-author" class="text-xs sm:text-sm font-medium text-slate-500 mt-1"></p>
+        <p id="modal-book-desc" class="text-sm text-slate-600 leading-relaxed mt-3.5 keep-all"></p>
+        <div id="modal-book-tags" class="flex flex-wrap gap-1.5 mt-4"></div>
+
+        <!-- 모달 액션 버튼 -->
+        <div class="mt-6 pt-4 border-t border-stone-100 flex flex-col sm:flex-row gap-2.5">
+          <button
+            id="btn-pick-again"
+            type="button"
+            class="sm:flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-slate-800 text-sm font-semibold transition-colors"
+          >
+            <span>🎲</span>
+            <span>다른 책 뽑기</span>
+          </button>
+          <a
+            id="modal-search-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sm:flex-[1.3] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-dark text-white text-sm font-semibold shadow-2xs transition-colors"
+          >
+            <span>부천시립도서관 바로 검색</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 도서 데이터 및 인터랙션 스크립트 ==================== -->
+  <script>
+    /**
+     * 부천시립도서관 키워드 검색 기본 URL
+     */
+    const BCL_SEARCH_URL = 'https://alpasq.bcl.go.kr/search/keyword/';
+
+    /**
+     * [2027년 1월 온라인 북큐레이션 수록 도서 목록 — 총 26권]
+     * - 추후 도서 표지 이미지를 연결하려면 각 객체의 `coverUrl`에 이미지 URL을 입력하세요.
+     * - `coverUrl`이 비어 있거나 로드에 실패하면 영역별 디자인 헤더가 자동으로 표시됩니다.
+     */
+    const BOOKS = [
+      // ==================== 일반 · 청소년 (16권) ====================
+      {
+        id: 1,
+        target: 'general',
+        title: '(하나의 수어에 다의어가 포함된) 수어국어사전',
+        searchKeyword: '수어국어사전',
+        subCategory: '수어',
+        category: '소통·예술',
+        author: '',
+        description: '하나의 손짓이 문맥에 따라 어떻게 다양한 뜻으로 쓰이는지 한눈에 익히는 실용 수어 사전입니다. 영상 속 빠른 손동작을 놓치기 쉬웠다면, 책장을 펼치고 차분히 수어의 원리를 배워보세요.',
+        tags: ['#수어', '#다의어', '#소통스킬'],
+        coverUrl: '',
+      },
+      {
+        id: 2,
+        target: 'general',
+        title: '루어낚시의 맛',
+        searchKeyword: '루어낚시의 맛',
+        subCategory: '낚시',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '가짜 미끼로 물고기를 유인하는 루어낚시의 장비 선택부터 채비, 포인트 공략까지 기초를 탄탄히 짚어줍니다. 낚싯대를 잡기 전, 활자로 먼저 손맛의 원리를 익혀보세요.',
+        tags: ['#루어낚시', '#아웃도어', '#입문가이드'],
+        coverUrl: '',
+      },
+      {
+        id: 3,
+        target: 'general',
+        title: '진조쌤 35일 기적의 수영책: 쭉쭉 나간다, 수영이 달라진다',
+        searchKeyword: '진조쌤 35일 기적의 수영책',
+        subCategory: '수영',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '물속에서 힘만 들고 앞으로 나가지 않는 초보 수영인을 위한 35일 단계별 교정 가이드입니다. 호흡과 자세의 핵심 포인트를 찬찬히 읽고 수영장에서 바로 적용해 보세요.',
+        tags: ['#수영독학', '#자세교정', '#35일루틴'],
+        coverUrl: '',
+      },
+      {
+        id: 4,
+        target: 'general',
+        title: '마법타로 : 78장의 카드에 담긴 당신의 미래',
+        searchKeyword: '마법타로',
+        subCategory: '타로',
+        category: '두뇌·이색스킬',
+        author: '',
+        description: '메이저와 마이너 78장 타로 카드의 상징과 배열법을 알기 쉽게 풀어낸 입문서입니다. 카드 속 이미지를 읽으며 나와 친구들의 고민을 유쾌하게 들여다보는 취미를 시작해 보세요.',
+        tags: ['#타로입문', '#78장해설', '#이색취미'],
+        coverUrl: '',
+      },
+      {
+        id: 5,
+        target: 'general',
+        title: '승마 기술 교과서',
+        searchKeyword: '승마 기술 교과서',
+        subCategory: '승마',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '말과 호흡을 맞추는 기본 자세부터 평보·속보·구보 등 핵심 기승 기술을 체계적으로 담은 안내서입니다. 쉽게 접하기 어려운 승마의 세계를 책으로 먼저 만나보세요.',
+        tags: ['#승마입문', '#기본자세', '#이색스포츠'],
+        coverUrl: '',
+      },
+      {
+        id: 6,
+        target: 'general',
+        title: '첫 번째 매듭팔찌',
+        searchKeyword: '첫 번째 매듭팔찌',
+        subCategory: '매듭공예',
+        category: '공예·생활',
+        author: '',
+        description: '실 몇 가닥만으로 감각적인 액세서리를 완성하는 매듭팔찌 제작 가이드입니다. 사진과 도안을 천천히 따라가다 보면 어느새 나만의 수제 팔찌가 손목 위에 완성됩니다.',
+        tags: ['#매듭팔찌', '#액세서리', '#핸드메이드'],
+        coverUrl: '',
+      },
+      {
+        id: 7,
+        target: 'general',
+        title: '매듭 교과서',
+        searchKeyword: '매듭 교과서',
+        subCategory: '실용매듭',
+        category: '공예·생활',
+        author: '',
+        description: '캠핑과 낚시는 물론 일상생활에서도 요긴하게 쓰이는 실전 로프 매듭법을 정리한 필독서입니다. 풀리지 않으면서도 필요할 때 깔끔하게 풀리는 매듭의 원리를 익혀보세요.',
+        tags: ['#생활매듭', '#아웃도어', '#로프기술'],
+        coverUrl: '',
+      },
+      {
+        id: 8,
+        target: 'general',
+        title: '클라이밍 교과서',
+        searchKeyword: '클라이밍 교과서',
+        subCategory: '클라이밍',
+        category: '스포츠·아웃도어',
+        author: 'ROCK & SNOW 편집부',
+        description: '홀드를 잡는 손 모양부터 무게중심 이동, 발 딛는 법까지 클라이밍의 기본기를 꼼꼼히 알려줍니다. 무작정 팔 힘으로 버티던 초보자도 몸의 원리를 이해하며 한 단계 성장할 수 있습니다.',
+        tags: ['#클라이밍', '#볼더링', '#기본기'],
+        coverUrl: '',
+      },
+      {
+        id: 9,
+        target: 'general',
+        title: '오늘은 칼림바를 연주해볼게요',
+        searchKeyword: '오늘은 칼림바를 연주해볼게요',
+        subCategory: '칼림바',
+        category: '소통·예술',
+        author: '안찬영',
+        description: '양손 엄지만으로 맑고 영롱한 소리를 내는 미니 악기 칼림바의 독학 입문서입니다. 악보를 잘 몰라도 친절한 안내를 따라 한 곡씩 완성하는 즐거움을 느껴보세요.',
+        tags: ['#칼림바', '#독학악기', '#힐링연주'],
+        coverUrl: '',
+      },
+      {
+        id: 10,
+        target: 'general',
+        title: '커피라떼 아트테크닉',
+        searchKeyword: '커피라떼 아트테크닉',
+        subCategory: '라떼아트',
+        category: '공예·생활',
+        author: '박지만·김자경',
+        description: '우유 스티밍의 온도 조절부터 하트·로제타·튤립 패턴까지 라떼아트의 핵심 기술을 담았습니다. 집에서도 카페 부럽지 않은 근사한 한 잔을 그려보고 싶은 분께 추천합니다.',
+        tags: ['#라떼아트', '#홈카페', '#바리스타'],
+        coverUrl: '',
+      },
+      {
+        id: 11,
+        target: 'general',
+        title: '목공 짜맞춤 설계 교과서',
+        searchKeyword: '목공 짜맞춤 설계 교과서',
+        subCategory: '목공',
+        category: '공예·생활',
+        author: '테리 놀',
+        description: '못 없이 나무와 나무를 정교하게 끼워 맞추는 전통·현대 짜맞춤 기법과 설계 노하우를 해설합니다. 내 손으로 튼튼한 소품과 가구를 만들어 보고 싶은 예비 목수의 필독서입니다.',
+        tags: ['#목공', '#짜맞춤', '#가구설계'],
+        coverUrl: '',
+      },
+      {
+        id: 12,
+        target: 'general',
+        title: '씨 카약 투어링',
+        searchKeyword: '씨 카약 투어링',
+        subCategory: '카약',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '바다 위를 노 저어 나아가는 씨 카약의 패들링 기술, 조류 읽기, 안전 수칙까지 폭넓게 다룹니다. 일상 너머 푸른 바다로 떠나는 모험의 준비 과정을 책 속에서 먼저 경험해 보세요.',
+        tags: ['#씨카약', '#해양레저', '#패들링'],
+        coverUrl: '',
+      },
+      {
+        id: 13,
+        target: 'general',
+        title: '(청소년을 위한) 보컬트레이닝 수업',
+        searchKeyword: '보컬트레이닝 수업',
+        subCategory: '보컬',
+        category: '소통·예술',
+        author: '',
+        description: '호흡과 발성의 기초부터 음정·리듬 감각을 키우는 실전 연습법까지 친절하게 안내합니다. 노래방에서 자신 있게 완창하고 싶은 청소년과 초보 보컬리스트를 위한 실용서입니다.',
+        tags: ['#보컬트레이닝', '#발성법', '#노래연습'],
+        coverUrl: '',
+      },
+      {
+        id: 14,
+        target: 'general',
+        title: '핸드메이드 선물공예 : 내 손으로 만드는 행복놀이터',
+        searchKeyword: '핸드메이드 선물공예',
+        subCategory: '선물공예',
+        category: '공예·생활',
+        author: '',
+        description: '소중한 사람에게 마음을 전할 수 있는 아기자기한 수공예 소품 제작법을 모았습니다. 천천히 손을 움직이며 만드는 시간 자체가 일상의 작은 힐링이 되어줍니다.',
+        tags: ['#선물공예', '#DIY', '#손작업'],
+        coverUrl: '',
+      },
+      {
+        id: 15,
+        target: 'general',
+        title: '하우 투 스케이트보드',
+        searchKeyword: '하우 투 스케이트보드',
+        subCategory: '스케이트보드',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '보드 고르는 법부터 기본 주행, 방향 전환, 알리(Ollie) 같은 대표 트릭까지 단계별로 풀어낸 입문서입니다. 균형 감각과 리듬을 익히며 스트릿 스포츠의 매력에 빠져보세요.',
+        tags: ['#스케이트보드', '#트릭입문', '#스트릿스포츠'],
+        coverUrl: '',
+      },
+      {
+        id: 16,
+        target: 'general',
+        title: '러닝&마라톤 무작정 따라하기',
+        searchKeyword: '러닝&마라톤 무작정 따라하기',
+        subCategory: '러닝·마라톤',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '부상 없이 오래 달리는 올바른 주법과 호흡법, 대회 완주를 위한 훈련 플랜을 체계적으로 안내합니다. 새해 첫 운동 목표로 달리기를 결심했다면 가장 든든한 러닝 메이트가 되어줍니다.',
+        tags: ['#러닝입문', '#마라톤완주', '#자세교정'],
+        coverUrl: '',
+      },
+
+      // ==================== 어린이 (10권) ====================
+      {
+        id: 17,
+        target: 'children',
+        title: '어린이를 위한 첫 발명 수업',
+        searchKeyword: '어린이를 위한 첫 발명 수업',
+        subCategory: '발명',
+        category: '공예·생활',
+        author: '도미닉 윌콕스·캐서린 멘가든',
+        description: '일상 속 작은 불편함을 엉뚱하고 기발한 아이디어로 바꾸는 발명가의 사고법을 배웁니다. 스케치하고 상상하며 누구나 작은 발명가가 될 수 있는 창의 워크북입니다.',
+        tags: ['#창의발명', '#아이디어', '#메이커'],
+        coverUrl: '',
+      },
+      {
+        id: 18,
+        target: 'children',
+        title: '어린이 슬로푸드 요리책',
+        searchKeyword: '어린이 슬로푸드 요리책',
+        subCategory: '요리',
+        category: '공예·생활',
+        author: '이자벨 프란체스코니',
+        description: '제철 식재료의 이야기를 들으며 어린이가 직접 안전하고 맛있는 한 그릇을 만들어 보는 요리책입니다. 요리를 통해 음식의 소중함과 스스로 해내는 성취감을 함께 배웁니다.',
+        tags: ['#어린이요리', '#슬로푸드', '#제철식재료'],
+        coverUrl: '',
+      },
+      {
+        id: 19,
+        target: 'children',
+        title: '수화로 시끌벅적 유쾌하게',
+        searchKeyword: '수화로 시끌벅적 유쾌하게',
+        subCategory: '수화',
+        category: '소통·예술',
+        author: '라사 잔쵸스카이테',
+        description: '알록달록한 그림과 함께 인사말부터 일상 표현까지 손으로 대화하는 즐거움을 익히는 책입니다. 소리 없이도 마음을 전하는 새로운 언어의 세계를 유쾌하게 열어줍니다.',
+        tags: ['#어린이수화', '#손짓소통', '#함께배워요'],
+        coverUrl: '',
+      },
+      {
+        id: 20,
+        target: 'children',
+        title: '헬로 루비: 모험으로 배우는 코딩',
+        searchKeyword: '헬로 루비',
+        subCategory: '코딩',
+        category: '두뇌·이색스킬',
+        author: '린다 리우카스',
+        description: '컴퓨터 없이도 이야기와 활동 놀이를 통해 코딩의 핵심 원리인 컴퓨팅 사고력을 익힙니다. 주인공 루비의 모험을 따라가다 보면 복잡한 문제를 쪼개 푸는 힘이 자연스럽게 자랍니다.',
+        tags: ['#코딩동화', '#컴퓨팅사고', '#문제해결'],
+        coverUrl: '',
+      },
+      {
+        id: 21,
+        target: 'children',
+        title: '암호 클럽 1',
+        searchKeyword: '암호 클럽',
+        subCategory: '암호',
+        category: '두뇌·이색스킬',
+        author: '페니 워너',
+        description: '모스 부호, 수기 신호, 치환 암호 등 실제 암호 해독 기법을 흥미진진한 추리 모험 속에 녹여냈습니다. 이야기를 읽으며 친구들과 비밀 편지를 주고받는 재미까지 덤으로 얻을 수 있습니다.',
+        tags: ['#암호해독', '#모스부호', '#추리모험'],
+        coverUrl: '',
+      },
+      {
+        id: 22,
+        target: 'children',
+        title: '초등학생 수영 교과서',
+        searchKeyword: '초등학생 수영 교과서',
+        subCategory: '수영',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '물에 대한 두려움을 없애는 기초 적응부터 발차기, 호흡법, 기본 영법까지 초등학생 눈높이에 맞춰 설명합니다. 물놀이 안전 상식과 함께 수영 실력을 차근차근 키워보세요.',
+        tags: ['#초등수영', '#물놀이안전', '#기초영법'],
+        coverUrl: '',
+      },
+      {
+        id: 23,
+        target: 'children',
+        title: '마술 잘하는 50가지 비밀',
+        searchKeyword: '마술 잘하는 50가지 비밀',
+        subCategory: '마술',
+        category: '두뇌·이색스킬',
+        author: '',
+        description: '주변의 동전, 카드, 종이컵 같은 소품만으로 가족과 친구들을 깜짝 놀라게 할 50가지 마술 트릭을 공개합니다. 손기술뿐 아니라 관객의 시선을 사로잡는 연출 비법까지 배울 수 있습니다.',
+        tags: ['#어린이마술', '#50가지트릭', '#인기만점'],
+        coverUrl: '',
+      },
+      {
+        id: 24,
+        target: 'children',
+        title: '(취미탐험 곰씨의) 어린이를 위한 왕초보 저글링 스쿨',
+        searchKeyword: '어린이를 위한 왕초보 저글링 스쿨',
+        subCategory: '저글링',
+        category: '두뇌·이색스킬',
+        author: '',
+        description: '공 한 개 던지기부터 세 개 저글링 성공까지, 왕초보도 포기하지 않게 돕는 단계별 연습 가이드입니다. 손과 눈의 협응력과 집중력을 기르며 멋진 개인기를 완성해 보세요.',
+        tags: ['#왕초보저글링', '#집중력', '#신체놀이'],
+        coverUrl: '',
+      },
+      {
+        id: 25,
+        target: 'children',
+        title: '무인도에서 살아남기',
+        searchKeyword: '무인도에서 살아남기',
+        subCategory: '생존',
+        category: '스포츠·아웃도어',
+        author: '최덕희·강경효',
+        description: '갑자기 무인도에 떨어졌을 때 불 피우기, 식수 구하기, 쉼터 짓기 등 위기에서 살아남는 지혜를 흥미진진하게 담았습니다. 모험 이야기를 따라가며 꼭 필요한 야외 생존 상식을 익혀보세요.',
+        tags: ['#생존상식', '#무인도', '#서바이벌'],
+        coverUrl: '',
+      },
+      {
+        id: 26,
+        target: 'children',
+        title: '미션! 무인도 서바이벌 대작전: 무인도에서 살아남기 위한 필수 과학상식 33가지',
+        searchKeyword: '무인도에서 살아남기 위한 필수 과학상식',
+        subCategory: '생존과학',
+        category: '스포츠·아웃도어',
+        author: '',
+        description: '바닷물로 식수를 만드는 증류 원리부터 별자리로 방향 찾기까지, 생존에 꼭 필요한 33가지 과학 기술을 알려줍니다. 교과서 속 과학이 실제 위기 상황에서 어떻게 쓰이는지 생생하게 배울 수 있습니다.',
+        tags: ['#생존과학', '#과학상식33', '#위기대처'],
+        coverUrl: '',
+      },
+    ];
+
+    /**
+     * 영역별 북커버 스타일 테마 및 인라인 SVG 아이콘 정의
+     */
+    const CATEGORY_THEMES = {
+      '스포츠·아웃도어': {
+        gradient: 'from-[#E6F2F0] via-[#EEF6F4] to-[#DCECE9]',
+        accentText: 'text-[#1F4E52]',
+        iconBg: 'bg-white/80 text-[#1F4E52]',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+      },
+      '공예·생활': {
+        gradient: 'from-[#FAF0E6] via-[#FDF5EE] to-[#F5E4D3]',
+        accentText: 'text-[#9A4B2E]',
+        iconBg: 'bg-white/80 text-[#B85D3B]',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>`,
+      },
+      '소통·예술': {
+        gradient: 'from-[#F6ECF2] via-[#FAF2F6] to-[#EEDCE7]',
+        accentText: 'text-[#6D3B5E]',
+        iconBg: 'bg-white/80 text-[#7E436C]',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>`,
+      },
+      '두뇌·이색스킬': {
+        gradient: 'from-[#ECEFFA] via-[#F2F4FC] to-[#DFE5F7]',
+        accentText: 'text-[#34437A]',
+        iconBg: 'bg-white/80 text-[#3E5091]',
+        iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>`,
+      },
+    };
+
+    // 현재 필터 상태
+    const state = {
+      target: 'all',        // 'all' | 'general' | 'children'
+      category: '전체',     // '전체' | '스포츠·아웃도어' | '공예·생활' | '소통·예술' | '두뇌·이색스킬'
+      query: '',
+      lastRandomId: null,
+    };
+
+    // HTML 이스케이프 헬퍼
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 부천시립도서관 검색 URL 생성
+    function getSearchUrl(keyword) {
+      return BCL_SEARCH_URL + encodeURIComponent(keyword);
+    }
+
+    // 대상 배지 라벨 및 스타일 반환
+    function getTargetBadge(target) {
+      if (target === 'children') {
+        return {
+          label: '어린이',
+          className: 'bg-[#FDF2EE] text-[#B85435] border-[#F4D5C9]',
+        };
+      }
+      return {
+        label: '일반·청소년',
+        className: 'bg-[#EBF2F2] text-[#1F3A3D] border-[#CDE0DF]',
+      };
+    }
+
+    // 필터링된 도서 목록 반환
+    function getFilteredBooks() {
+      const q = state.query.trim().toLowerCase();
+      return BOOKS.filter((book) => {
+        if (state.target !== 'all' && book.target !== state.target) return false;
+        if (state.category !== '전체' && book.category !== state.category) return false;
+        if (q) {
+          const haystack = [
+            book.title,
+            book.author,
+            book.subCategory,
+            book.category,
+            book.description,
+            ...book.tags,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // 도서 카드 상단 북커버 영역 HTML 생성
+    function buildCardHeaderHtml(book) {
+      const theme = CATEGORY_THEMES[book.category] || CATEGORY_THEMES['두뇌·이색스킬'];
+      const targetBadge = getTargetBadge(book.target);
+
+      const fallbackVisual = `
+        <div class="relative h-28 bg-gradient-to-br ${theme.gradient} cover-pattern px-5 py-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${targetBadge.className}">
+              ${targetBadge.label}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/85 text-slate-700 border border-white">
+              ${escapeHtml(book.subCategory)}
+            </span>
+          </div>
+          <div class="flex items-end justify-between">
+            <span class="text-xs font-bold tracking-tight ${theme.accentText} opacity-85">
+              ${escapeHtml(book.category)}
+            </span>
+            <div class="w-10 h-10 rounded-xl ${theme.iconBg} shadow-2xs flex items-center justify-center">
+              ${theme.iconSvg}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // coverUrl이 설정되어 있으면 <img>를 렌더링하고, 로드 실패 시 fallbackVisual로 자동 전환
+      if (book.coverUrl && book.coverUrl.trim() !== '') {
+        return `
+          <div class="relative h-44 bg-stone-100 overflow-hidden">
+            <img
+              src="${escapeHtml(book.coverUrl)}"
+              alt="${escapeHtml(book.title)} 표지"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackVisual)}')"
+            />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-2xs ${targetBadge.className}">
+                ${targetBadge.label}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/95 text-slate-700 shadow-2xs">
+                ${escapeHtml(book.subCategory)}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      return fallbackVisual;
+    }
+
+    // 도서 카드 그리드 렌더링
+    function renderBooks() {
+      const grid = document.getElementById('book-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('result-count');
+
+      const filtered = getFilteredBooks();
+      countEl.innerHTML = `총 <strong class="text-forest font-bold">${filtered.length}</strong>권 표시 중`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((book) => {
+          const searchUrl = getSearchUrl(book.searchKeyword);
+          const tagsHtml = book.tags
+            .map(
+              (tag) =>
+                `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-slate-600">${escapeHtml(tag)}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="group flex flex-col bg-white rounded-2xl border border-stone-200/90 shadow-[0_2px_8px_rgba(31,58,61,0.03)] hover:shadow-[0_10px_24px_rgba(31,58,61,0.08)] hover:border-stone-300/90 transition-all duration-200 overflow-hidden">
+              <!-- 북커버 헤더 -->
+              ${buildCardHeaderHtml(book)}
+
+              <!-- 본문 -->
+              <div class="flex-1 flex flex-col p-5">
+                <h2 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug keep-all group-hover:text-forest transition-colors">
+                  ${escapeHtml(book.title)}
+                </h2>
+
+                ${
+                  book.author
+                    ? `<p class="mt-1 text-xs font-medium text-slate-500">${escapeHtml(book.author)}</p>`
+                    : ''
+                }
+
+                <p class="mt-3 text-[13.5px] text-slate-600 leading-relaxed keep-all flex-1">
+                  ${escapeHtml(book.description)}
+                </p>
+
+                <!-- 해시태그 -->
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${tagsHtml}
+                </div>
+
+                <!-- 하단 도서관 검색 버튼 -->
+                <div class="mt-4 pt-3.5 border-t border-stone-100">
+                  <a
+                    href="${searchUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest-light hover:bg-forest text-forest hover:text-white text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    <span>부천시립도서관 검색</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // 탭 및 필터 칩 활성 UI 동기화
+    function syncFilterUI() {
+      document.querySelectorAll('.target-tab').forEach((btn) => {
+        const isActive = btn.dataset.target === state.target;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'target-tab flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-forest text-white shadow-2xs'
+          : 'target-tab flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+      });
+
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        const isActive = chip.dataset.category === state.category;
+        chip.className = isActive
+          ? 'cat-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-coral text-white shadow-2xs'
+          : 'cat-chip px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-slate-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50';
+      });
+    }
+
+    // 랜덤 도서 1권 뽑기 및 모달 표시
+    function openRandomModal() {
+      let pool = BOOKS;
+      if (BOOKS.length > 1 && state.lastRandomId !== null) {
+        pool = BOOKS.filter((b) => b.id !== state.lastRandomId);
+      }
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      state.lastRandomId = picked.id;
+
+      const theme = CATEGORY_THEMES[picked.category] || CATEGORY_THEMES['두뇌·이색스킬'];
+      const targetBadge = getTargetBadge(picked.target);
+
+      const headerVisual = document.getElementById('modal-header-visual');
+      headerVisual.className = `relative p-5 bg-gradient-to-br ${theme.gradient} cover-pattern`;
+
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${targetBadge.className}">
+          ${targetBadge.label}
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 text-slate-700">
+          ${escapeHtml(picked.category)} · ${escapeHtml(picked.subCategory)}
+        </span>
+      `;
+
+      document.getElementById('modal-book-title').textContent = picked.title;
+
+      const authorEl = document.getElementById('modal-book-author');
+      if (picked.author) {
+        authorEl.textContent = picked.author;
+        authorEl.classList.remove('hidden');
+      } else {
+        authorEl.textContent = '';
+        authorEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-book-desc').textContent = picked.description;
+      document.getElementById('modal-book-tags').innerHTML = picked.tags
+        .map(
+          (tag) =>
+            `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-slate-600">${escapeHtml(tag)}</span>`
+        )
+        .join('');
+
+      document.getElementById('modal-search-link').href = getSearchUrl(picked.searchKeyword);
+
+      const modal = document.getElementById('random-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRandomModal() {
+      document.getElementById('random-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 초기화 및 이벤트 바인딩
+    document.addEventListener('DOMContentLoaded', () => {
+      syncFilterUI();
+      renderBooks();
+
+      // 대상 탭 클릭
+      document.querySelectorAll('.target-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.target = btn.dataset.target;
+          syncFilterUI();
+          renderBooks();
+        });
+      });
+
+      // 영역 필터 칩 클릭
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.category = chip.dataset.category;
+          syncFilterUI();
+          renderBooks();
+        });
+      });
+
+      // 실시간 검색 입력
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderBooks();
+      });
+
+      // 검색 결과 없음 -> 필터 초기화
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.target = 'all';
+        state.category = '전체';
+        state.query = '';
+        searchInput.value = '';
+        syncFilterUI();
+        renderBooks();
+      });
+
+      // 랜덤 추천 모달 제어
+      document.getElementById('btn-random-pick').addEventListener('click', openRandomModal);
+      document.getElementById('btn-pick-again').addEventListener('click', openRandomModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeRandomModal);
+      document.getElementById('random-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeRandomModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('random-modal').classList.contains('hidden')) {
+          closeRandomModal();
+        }
+      });
+    });
+  </script>
+  <script data-goatcounter="https://zion-library.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

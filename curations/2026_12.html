@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시온열린작은도서관 · 2026년 12월 북큐레이션</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f3356'/%3E%3Cpath d='M16 20c6-3 12-2 16 2 4-4 10-5 16-2v24c-6-3-12-2-16 2-4-4-10-5-16-2V20z' fill='%23ffffff'/%3E%3Cpath d='M32 22v24' stroke='%231f3356' stroke-width='2.5'/%3E%3Cpath d='M38 19v13l4-3 4 3V19z' fill='%23df5864'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 15px; line-height: 1.55; color: #1e293b; background-color: #f4f6f9;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .page-wrapper { max-width: 820px; margin: 0 auto; padding: 14px 12px 48px; }
+    @media (min-width: 640px) { .page-wrapper { padding: 22px 18px 60px; } }
+    .back-bar { margin-bottom: 12px; }
+    .btn-back-home {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 9px;
+      background-color: #ffffff; border: 1px solid #cbd5e1;
+      color: #334155; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-back-home:hover { background-color: #e2e8f0; color: #0f172a; }
+    .main-card {
+      background-color: #ffffff; border: 1.5px solid #cbd5e1;
+      border-radius: 16px; padding: 14px;
+      box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+    }
+    @media (min-width: 640px) { .main-card { border-radius: 20px; padding: 20px 24px 26px; } }
+    .hero-banner {
+      border-radius: 14px; padding: 16px 18px; color: #ffffff;
+      position: relative; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+      background: linear-gradient(135deg, #16233b 0%, #1f3356 55%, #2b4570 100%);
+    }
+    @media (min-width: 640px) { .hero-banner { padding: 20px 24px; } }
+    .hero-art {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 96px; height: 96px; opacity: 0.22; pointer-events: none; z-index: 1;
+    }
+    @media (min-width: 640px) { .hero-art { right: 16px; width: 120px; height: 120px; opacity: 0.65; } }
+    .hero-content { position: relative; z-index: 2; }
+    @media (min-width: 640px) { .hero-content { padding-right: 120px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11.5px; font-weight: 600; color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 0; font-size: 19px; font-weight: 800; line-height: 1.32;
+      letter-spacing: -0.02em; color: #ffffff; word-break: keep-all;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 22px; } }
+    .hero-glass-card {
+      position: relative; z-index: 2; margin-top: 10px; padding: 9px 13px;
+      border-radius: 10px; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.96);
+      word-break: keep-all;
+    }
+    @media (min-width: 640px) { .hero-glass-card { margin-right: 120px; font-size: 13px; } }
+    .hero-glass-title { display: block; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+    .filter-btn {
+      padding: 5px 13px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background-color: #ffffff; color: #475569; font-size: 12.5px;
+      font-weight: 700; line-height: 1.3; cursor: pointer; transition: all 0.15s ease;
+    }
+    .filter-btn:hover { background-color: #f8fafc; color: #0f172a; }
+    .filter-btn.active { background-color: #1f3356; border-color: #1f3356; color: #ffffff; }
+    .books-list { display: flex; flex-direction: column; gap: 10px; }
+    .book-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      background-color: #ffffff; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .book-card:hover { border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
+    @media (min-width: 640px) { .book-card { align-items: center; padding: 13px 16px; gap: 16px; } }
+    .book-thumb {
+      width: 60px; height: 86px; border-radius: 7px; overflow: hidden; flex-shrink: 0;
+      border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07); background-color: #f8fafc;
+    }
+    @media (min-width: 640px) { .book-thumb { width: 68px; height: 98px; } }
+    .book-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mini-jacket {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; padding: 6px 4px;
+      text-align: center; user-select: none;
+    }
+    .jacket-child { background: linear-gradient(155deg, #fef3c7 0%, #fde68a 100%); color: #92400e; }
+    .jacket-adult { background: linear-gradient(155deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e3a8a; }
+    .jacket-memorial { background: linear-gradient(155deg, #f5f5f4 0%, #e7e5e4 100%); color: #292524; }
+    .jacket-num { font-size: 9px; font-weight: 800; opacity: 0.75; }
+    .jacket-title {
+      font-size: 9.5px; font-weight: 700; line-height: 1.2;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden; word-break: keep-all;
+    }
+    .jacket-tag { font-size: 8.5px; font-weight: 700; opacity: 0.85; }
+    .book-content-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) { .book-content-wrap { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; } }
+    .book-info { flex: 1; min-width: 0; }
+    .book-header-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .badge-cat { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-child { background-color: #fef3c7; color: #b45309; }
+    .badge-adult { background-color: #e0e7ff; color: #3730a3; }
+    .badge-memorial { background-color: #f5f5f4; color: #44403c; border: 1px solid #d6d3d1; }
+    .book-author { font-size: 12.5px; color: #64748b; font-weight: 500; }
+    .book-title { margin: 0 0 3px; font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.35; word-break: keep-all; }
+    .book-desc { margin: 0; font-size: 13px; color: #334155; line-height: 1.5; word-break: keep-all; }
+    .book-action { display: flex; justify-content: flex-end; flex-shrink: 0; }
+    .btn-lib-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 7px 12px; border-radius: 8px;
+      background-color: #1f3356; color: #ffffff;
+      font-size: 12px; font-weight: 700; white-space: nowrap; transition: opacity 0.15s ease;
+    }
+    .btn-lib-link:hover { opacity: 0.9; }
+    .site-footer {
+      text-align: center; padding: 18px 12px 0; font-size: 12.5px; color: #64748b;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="back-bar">
+      <a href="../index.html#curation" class="btn-back-home">← 시온열린작은도서관 홈으로</a>
+    </div>
+
+    <main class="main-card">
+      <div class="hero-banner">
+        <svg class="hero-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="44" y="34" width="132" height="148" rx="16" stroke="#E0F2FE" stroke-width="1.6" stroke-opacity="0.5"/>
+            <line x1="110" y1="34" x2="110" y2="182" stroke="#E0F2FE" stroke-width="1" stroke-opacity="0.3"/>
+            <line x1="44" y1="114" x2="176" y2="114" stroke="#E0F2FE" stroke-width="1" stroke-opacity="0.3"/>
+            <path d="M142 52C136.5 54 133 59.2 133 65.2C133 73 139.3 79.3 147.1 79.3C151.3 79.3 155.1 77.5 157.7 74.6C155.6 75.4 153.3 75.8 150.9 75.8C142.3 75.8 135.4 68.9 135.4 60.3C135.4 57.1 136.4 54.2 138 51.8C139.3 51.7 140.7 51.8 142 52Z" fill="#FDE68A" fill-opacity="0.85"/>
+            <path d="M74 52L76 57.5L81.5 59.5L76 61.5L74 67L72 61.5L66.5 59.5L72 57.5L74 52Z" fill="#FDE68A" fill-opacity="0.9"/>
+            <path d="M78 134L64 156H92L78 134Z" fill="#BAE6FD" fill-opacity="0.22" stroke="#E0F2FE" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M78 148L59 175H97L78 148Z" fill="#BAE6FD" fill-opacity="0.22" stroke="#E0F2FE" stroke-width="1.3" stroke-linejoin="round"/>
+            <rect x="116" y="148" width="32" height="28" rx="5" fill="#FFFBEB" fill-opacity="0.22" stroke="#FDE68A" stroke-width="1.6"/>
+            <path d="M148 154H153C156.314 154 159 156.686 159 160V164C159 167.314 156.314 170 153 170H148" stroke="#FDE68A" stroke-width="1.6"/>
+            <path d="M126 141C124 136 128 132 126 127" stroke="#FDE68A" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"/>
+            <path d="M136 141C134 136 138 132 136 127" stroke="#FDE68A" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"/>
+            <g stroke="#E0F2FE" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85">
+              <line x1="192" y1="36" x2="192" y2="64"/>
+              <line x1="178" y1="50" x2="206" y2="50"/>
+              <line x1="182" y1="40" x2="202" y2="60"/>
+              <line x1="202" y1="40" x2="182" y2="60"/>
+            </g>
+            <circle cx="28" cy="84" r="2.2" fill="#E0F2FE" fill-opacity="0.7"/>
+            <circle cx="96" cy="86" r="2" fill="#E0F2FE" fill-opacity="0.75"/>
+            <circle cx="152" cy="100" r="2.2" fill="#E0F2FE" fill-opacity="0.75"/>
+            <circle cx="194" cy="134" r="2" fill="#E0F2FE" fill-opacity="0.65"/>
+          </svg>
+        <div class="hero-content">
+          <span class="hero-badge">❄️ 2026년 12월 북큐레이션</span>
+          <h1 class="hero-title">겨울, 마음과 일상의 월동준비</h1>
+        </div>
+        <div class="hero-glass-card">
+          <span class="hero-glass-title">문은 잠시 닫혀도, 독서는 계속됩니다</span>
+          별관 공사로 휴관하는 동안 자관 도서 대출은 잠시 쉬어가지만, 부천시 다른 도서관의 도서를 상호대차로 만나보실 수 있도록 겨울·월동준비 도서 25권을 엄선했습니다.
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="도서 대상 구분">
+        <button type="button" id="filter-all" class="filter-btn active" onclick="filterBooks('all')">전체</button>
+        <button type="button" id="filter-child" class="filter-btn" onclick="filterBooks('아동')">🧸 아동 도서</button>
+        <button type="button" id="filter-adult" class="filter-btn" onclick="filterBooks('성인')">☕ 성인 도서</button>
+      </div>
+
+      <div id="books-container" class="books-list"></div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="../index.html#curation" class="btn-back-home">← 큐레이션 목록으로 돌아가기</a>
+      <span>시온열린작은도서관 · 경기도 부천시 · 문의 032-340-0194</span>
+    </footer>
+  </div>
+
+  <script>
+    const MODE = 'winter';
+    const BOOKS = [
+      // ==================== 아동 도서 (1 ~ 9번) ====================
+      { no: 1, category: "아동", title: "붕붕 꿀약방: 쿨쿨 겨울잠을 자요", author: "심보영", searchKeyword: "9788901253992", desc: "겨울나기를 준비하던 꿀비는 산타에게 선물을 받으려고 꿀약방 문을 열어 둡니다. 이로 인해 할머니가 감기에 걸리자, 꿀비는 약 재료를 구하러 눈보라 속으로 나섭니다. 친구들과 힘을 모으며 배려와 나눔의 소중함을 배웁니다.", cover: "https://bookthumb-phinf.pstatic.net/cover/213/771/21377180.jpg" },
+      { no: 2, category: "아동", title: "겨울 빛", author: "에런 베커", searchKeyword: "겨울 빛", desc: "추운 겨울날, 난롯불과 촛불, 전구와 햇살 등 일상 곳곳에 스며든 빛의 흔적을 따라갑니다. 차갑고 어두운 계절 속에서도 우리 주변을 따스하게 비추는 빛의 아름다움을 발견하고, 겨울을 지나 새롭게 찾아올 봄을 기다리는 마음을 담아냅니다.", cover: "https://image.aladin.co.kr/product/35056/54/cover200/8901285193_1.jpg" },
+      { no: 3, category: "아동", title: "김장", author: "이향안", searchKeyword: "9788932376004", desc: "온 가족이 모여 텃밭에서 김장 재료를 기르고 준비하는 과정부터 김치를 담그고 저장해 식탁에 올리기까지의 전 과정을 소개합니다. 김장하는 방법과 계절별·지역별 김치의 특징, 김치를 활용한 다양한 요리법도 함께 담아 김장 문화와 김치에 관한 지식을 전합니다.", cover: "https://image.aladin.co.kr/product/32939/91/cover/893237600x_1.jpg" },
+      { no: 4, category: "아동", title: "동백 호빵", author: "백유연", searchKeyword: "동백 호빵", desc: "눈 속에서 길을 잃은 아기 동박새를 발견한 동물 친구들은 정성껏 보살피고, 먹거리가 부족한 동박새들을 위해 동백꽃으로 특별한 호빵을 만듭니다. 소중한 마음과 고마움을 담은 호빵을 숲속 곳곳에 전하며, 추운 겨울을 따뜻한 온정과 나눔으로 채워 갑니다.", cover: "https://image.aladin.co.kr/product/35358/79/cover200/8901290707_1.jpg" },
+      { no: 5, category: "아동", title: "농부 달력", author: "김선진", searchKeyword: "농부 달력", desc: "평범한 농부 부부의 일 년을 따라가며 계절에 따른 농사일과 먹거리, 소소한 일상을 담아냅니다. 자연의 흐름에 맞춰 부지런히 일하고 기다리며 살아가는 부부의 모습을 통해 노동의 가치와 소박한 삶의 행복을 전합니다.", cover: "https://image.aladin.co.kr/product/29152/4/cover/8901258579_1.jpg" },
+      { no: 6, category: "아동", title: "겨울 이불", author: "안녕달", searchKeyword: "겨울 이불", desc: "추운 겨울날, 할머니와 할아버지 집의 따뜻한 아랫목과 솜이불 속에서 아이는 신비로운 상상의 세계를 만납니다. 동물 친구들과 사우나를 즐기고 겨울 간식을 나누는 환상적인 모험을 통해 가족의 사랑과 따스한 온기를 전합니다.", cover: "https://image.aladin.co.kr/product/30722/20/cover/8936455966_1.jpg" },
+      { no: 7, category: "아동", title: "이불에 폭!", author: "한얼", searchKeyword: "이불에 폭", desc: "저마다 좋아하는 놀이를 즐기던 아기 동물들은 잠잘 시간이 되자 낙엽, 짚, 흙으로 만든 포근한 이불 속에 들어갑니다. 이를 지켜보던 아이도 엄마의 말에 잠자리에 들며, 편안한 잠자리와 올바른 수면 습관의 소중함을 전합니다.", cover: "https://image.aladin.co.kr/product/30275/86/cover/k612839726_1.jpg" },
+      { no: 8, category: "아동", title: "아빠의 겨울 레시피", author: "이소라", searchKeyword: "아빠의 겨울 레시피", desc: "겨울이 지루하다고 생각하는 아이에게 아빠는 겨울의 소리와 냄새를 찾아보는 특별한 방법을 알려 줍니다. 바람 소리와 콧물 소리, 붕어빵 냄새 등 일상 속 겨울의 흔적을 발견하며, 평범한 겨울도 상상력과 호기심으로 즐겁게 보낼 수 있음을 전합니다.", cover: "https://image.aladin.co.kr/product/32936/58/cover200/8911130680_1.jpg" },
+      { no: 9, category: "아동", title: "눈아이", author: "안녕달", searchKeyword: "눈아이", desc: "눈 내리는 겨울날, 한 아이는 들판에 홀로 남겨진 눈덩이에 눈과 입, 팔다리를 만들어 주고 '눈아이'라 부릅니다. 두 아이는 함께 눈밭에서 놀며 서로의 다름을 이해하고 우정을 쌓아 갑니다. 계절의 변화 속에서 피어나는 만남과 이별, 따뜻한 추억을 그려냅니다.", cover: "https://image.aladin.co.kr/product/28328/68/cover/8936455737_1.jpg" },
+    
+      // ==================== 성인 도서 (10 ~ 25번) ====================
+      { no: 10, category: "성인", title: "우리의 인생이 겨울을 지날 때", author: "캐서린 메이", searchKeyword: "우리의 인생이 겨울을 지날 때", desc: "남편의 갑작스러운 질병을 시작으로 건강 문제와 실직, 자녀의 등교 거부 등 연이어 찾아온 시련 속에서 작가는 인생의 겨울을 마주합니다. 핀란드 여행과 자연, 문학 등을 통해 겨울의 의미와 휴식의 가치를 탐구하며, 삶의 지혜를 전합니다.", cover: "https://image.aladin.co.kr/product/28350/2/cover/890125445x_2.jpg" },
+      { no: 11, category: "성인", title: "좋아한다고 말할 수 없었어", author: "윤단비 외", searchKeyword: "좋아한다고 말할 수 없었어", desc: "겨울 방학에 얽힌 기억을 꺼내 놓은 여덟 명의 작가가 각자의 학창 시절 겨울을 에세이로 풀어낸 앤솔러지입니다. 영화감독, 소설가, 변호사, 서점인 등 서로 다른 길을 걷는 작가들이 그때의 나와 오늘의 나를 이으며, 살다 보면 또 괜찮아질 거라는 위로를 전합니다.", cover: "https://image.aladin.co.kr/product/28385/64/cover200/k182835714_1.jpg" },
+      { no: 12, category: "성인", title: "두부를 구우면 겨울이 온다", author: "한여진", searchKeyword: "두부를 구우면 겨울이 온다", desc: "건축 엔지니어로 건설 현장에서 일하는 한여진 시인이 칠 년 동안 써낸 첫 시집입니다. 추운 겨울 출근길에서 오히려 가장 펄펄 살아 있음을 느끼는 감각과, 목소리를 갖지 못한 이들을 향한 시선을 고요한 시편에 담아냈습니다.", cover: "https://image.aladin.co.kr/product/32630/60/cover/8954697771_1.jpg" },
+      { no: 13, category: "성인", title: "겨울을 지나가다", author: "조해진", searchKeyword: "겨울을 지나가다", desc: "췌장암 선고를 받은 엄마와 사별한 주인공이 절기의 흐름 속에서 애도의 시간을 지나 다시 일어서는 과정을 그린 소설입니다. 상실의 슬픔 속에서도 서로의 곁을 내어주는 사람들을 통해 조해진 작가 특유의 깊어진 사유와 따스한 희망을 전합니다.", cover: "https://image.aladin.co.kr/product/32861/45/cover/k292936015_1.jpg" },
+      { no: 14, category: "성인", title: "겨울통", author: "정용준", searchKeyword: "겨울통", desc: "언어장애로 말을 하지 못하는 레지던시 작가와, 그에게 느린 속도로 다가가는 이가 도서관에서 만나 사랑에 빠집니다. 신체가 녹아 사라지는 바이러스가 닥치자 닫힌 마음과 상실의 공포 앞에서, 사랑이 우리를 구원할 수 있는지 묻는 소설입니다.", cover: "https://image.aladin.co.kr/product/39226/88/cover200/k182138083_2.jpg" },
+      { no: 15, category: "성인", title: "그 겨울의 일주일", author: "메이브 빈치", searchKeyword: "그 겨울의 일주일", desc: "아일랜드 서부 해안 마을의 낡은 저택을 호텔로 바꾼 치키와, 저마다 사연을 안고 이곳에 모여든 직원과 손님들의 겨울 일주일을 그린 소설입니다. 지친 마음을 쉬어 가는 사람들의 평범하고도 특별한 시간을 따뜻하게 전합니다..", cover: "https://image.aladin.co.kr/product/12866/44/cover500/8954649890_1.jpg" },
+      { no: 16, category: "성인", title: "소설 보다 : 겨울 2024", author: "성혜령·이주혜·이희주", searchKeyword: "소설 보다 : 겨울 2024", desc: "성혜령, 이주혜, 이희주 작가의 단편 세 편을 묶은 겨울호 소설집입니다. 남편의 목소리가 들리는 운석, 일본 호텔에서의 기억 여행, 아이돌을 향한 맹목적 사랑을 통해 이별과 그리움이 빚어낸 현실의 균열을 보여 줍니다.", cover: "https://image.aladin.co.kr/product/35337/31/cover200/8932043396_1.jpg" },
+      { no: 17, category: "성인", title: "소설 보다 : 겨울 2025", author: "서장원·박민경·하가람", searchKeyword: "소설 보다 : 겨울 2025", desc: "박민경, 서장원, 하가람 작가의 단편 세 편을 묶은 겨울호 소설집입니다. 별점 테러에 흔들리는 부부, 뱀술을 묻으러 떠난 사촌, 이웃 청년과 마음을 나눈 소녀를 통해 비극 속에서도 이어지는 희망을 그립니다.", cover: "https://image.aladin.co.kr/product/38013/99/cover200/8932044937_1.jpg" },
+      { no: 18, category: "성인", title: "작별하지 않는다", author: "한강", searchKeyword: "작별하지 않는다", desc: "폭설로 고립된 제주의 외딴집에서 한 소설가가 친구의 가족사와 칠십 년 전 학살의 기억을 마주합니다. 이곳에 없는 사람을 간절히 생각하는 마음이 이어지며, 고통을 감수하고도 사랑을 택하는 일을 묻는 소설입니다.", cover: "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg" },
+      { no: 19, category: "성인", title: "리스본의 겨울", author: "안토니오 무뇨스 몰리나", searchKeyword: "리스본의 겨울", desc: "산세바스티안의 재즈 피아니스트와 운명처럼 사랑에 빠진 여인이 어느 날 홀연히 사라집니다. 세잔의 그림을 둘러싼 위험한 도박과 추격전 속에서 비정한 현실 앞에 흔들리는 현대인의 고독과 사랑을 그린 소설입니다.", cover: "https://image.aladin.co.kr/product/591/22/cover500/8937462311_2.jpg" },
+      { no: 20, category: "성인", title: "서울 1964 겨울", author: "김승옥", searchKeyword: "9788932035673", desc: "1964년 겨울밤, 우연히 만난 세 사내가 포장마차와 여관을 오가며 나눈 하룻밤의 대화와 도시인의 고독을 담은 한국 현대문학의 걸작입니다.", cover: "https://image.aladin.co.kr/product/652/48/cover/8979521189_1.jpg" },
+      { no: 21, category: "성인", title: "이 겨울 사라질 너에게", author: "이누준", searchKeyword: "이 겨울 사라질 너에게", desc: "무기력한 일상을 보내던 사회 초년생 나쓰미가 화재 속에서 한 남자에게 구조되며 삶이 달라집니다. 매년 겨울 여섯 번의 죽음을 맞닥뜨리게 될 거라는 예언과 마지막 반전이 삶을 대하는 태도를 뒤흔드는 소설입니다.", cover: "https://image.aladin.co.kr/product/35325/77/cover200/k622035472_1.jpg" },
+      { no: 22, category: "성인", title: "153일의 겨울", author: "자비에 로랑 쁘띠", searchKeyword: "153일의 겨울", desc: "몽골 소녀 갈샨은 엄마의 임신으로 인해 차궁에서 고집스러운 할아버지와 백쉰사흘의 겨울을 보냅니다. 검독수리와 말, 양 떼와 함께하며 가까워지는 두 사람을 통해 우리가 정말 지켜야 할 삶의 모습을 이야기하는 소설입니다.", cover: "https://bookthumb-phinf.pstatic.net/cover/062/220/06222016.jpg" },
+      { no: 23, category: "성인", title: "그해 겨울은 따뜻했네", author: "박완서", searchKeyword: "그해 겨울은 따뜻했네", desc: "전쟁 중 허기를 못 이겨 동생을 피난길에 버린 수지와 그 사실을 알고도 모른 척하는 남매의 이야기입니다. 죄책감 위에 세워진 안정된 삶을 통해 한국 중산층의 속물성과 전후 사회의 이면을 날카롭게 드러내는 소설입니다.", cover: "https://image.aladin.co.kr/product/1494/43/cover/8933801855_1.jpg" },
+      { no: 24, category: "성인", title: "만년의 집 : 인생의 겨울을 준비하는 강상중의 조용한 각오", author: "강상중", searchKeyword: "만년의 집", desc: "노년에 접어든 저자가 어머니의 가르침과 아내, 두 마리 고양이와 보내는 인생의 겨울을 담담하게 그린 에세이입니다. 삶의 힘이 어머니에게서 왔음을 깨닫고, 인간과 역사의 수수께끼를 끝까지 낙관하며 풀어 가려는 각오를 전합니다.", cover: "https://image.aladin.co.kr/product/22161/22/cover500/k262636312_1.jpg" },
+      { no: 25, category: "성인", title: "겨울 마침표: 기꺼이 끝까지 걸어온 당신에게", author: "박솔미", searchKeyword: "겨울 마침표", desc: "회사원, 엄마, 작가로 바쁘게 한 해를 굴려 온 저자가 사랑하는 계절인 겨울에 쓴 에세이입니다. 고요하고 착실하게 살아가는 이들에게 올해를 무사히 완주한 것을 자축하며, 마침표를 모아 삶의 지향점을 찾아가자고 말을 건넵니다.", cover: "https://image.aladin.co.kr/product/35226/74/cover200/k262934634_1.jpg" }
+    ];
+
+    let currentCategory = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getLibrarySearchUrl(item) {
+      const keyword = (item.searchKeyword || item.title || '').trim();
+      return 'https://alpasq.bcl.go.kr/search/keyword/' + encodeURIComponent(keyword);
+    }
+
+    function createMiniJacketHtml(item) {
+      let jacketClass = 'jacket-adult';
+      if (item.category === '아동') jacketClass = 'jacket-child';
+      else if (MODE === 'memorial') jacketClass = 'jacket-memorial';
+      return (
+        '<div class="mini-jacket ' + jacketClass + '">' +
+          '<span class="jacket-num">' + String(item.no).padStart(2, '0') + '</span>' +
+          '<span class="jacket-title">' + escapeHtml(item.title) + '</span>' +
+          '<span class="jacket-tag">' + escapeHtml(item.category) + '</span>' +
+        '</div>'
+      );
+    }
+
+    function createThumbHtml(item) {
+      const jacketHtml = createMiniJacketHtml(item);
+      const coverUrl = (item.cover || '').trim();
+      if (!coverUrl) return jacketHtml;
+      return (
+        '<img src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(item.title) + ' 표지" ' +
+          'referrerpolicy="no-referrer" loading="lazy" ' +
+          'onerror="this.style.display=\'none\'; if(this.nextElementSibling){this.nextElementSibling.style.display=\'block\';}" />' +
+        '<div style="display:none; width:100%; height:100%;">' + jacketHtml + '</div>'
+      );
+    }
+
+    function createBookCardHtml(item) {
+      let badgeClass = 'badge-adult';
+      if (item.category === '아동') badgeClass = 'badge-child';
+      else if (MODE === 'memorial') badgeClass = 'badge-memorial';
+      const searchUrl = getLibrarySearchUrl(item);
+      return (
+        '<article class="book-card">' +
+          '<div class="book-thumb">' + createThumbHtml(item) + '</div>' +
+          '<div class="book-content-wrap">' +
+            '<div class="book-info">' +
+              '<div class="book-header-line">' +
+                '<span class="badge-cat ' + badgeClass + '">' + escapeHtml(item.category) + '</span>' +
+                '<span class="book-author">' + escapeHtml(item.author) + '</span>' +
+              '</div>' +
+              '<h2 class="book-title">' + escapeHtml(item.title) + '</h2>' +
+              '<p class="book-desc">' + escapeHtml(item.desc) + '</p>' +
+            '</div>' +
+            '<div class="book-action">' +
+              '<a href="' + searchUrl + '" target="_blank" rel="noopener noreferrer" class="btn-lib-link">부천시립 검색 ↗</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function updateFilterCounts() {
+      const all = BOOKS.length;
+      const child = BOOKS.filter(function (b) { return b.category === '아동'; }).length;
+      const adult = BOOKS.filter(function (b) { return b.category === '성인'; }).length;
+      document.getElementById('filter-all').textContent = '전체 (' + all + ')';
+      document.getElementById('filter-child').textContent = '🧸 아동 도서 (' + child + ')';
+      document.getElementById('filter-adult').textContent = '☕ 성인 도서 (' + adult + ')';
+    }
+
+    function filterBooks(category) {
+      currentCategory = category;
+      const btnMap = {
+        all: document.getElementById('filter-all'),
+        '아동': document.getElementById('filter-child'),
+        '성인': document.getElementById('filter-adult')
+      };
+      Object.keys(btnMap).forEach(function (k) {
+        btnMap[k].classList.toggle('active', k === category);
+      });
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const list = BOOKS.filter(function (item) {
+        return currentCategory === 'all' || item.category === currentCategory;
+      });
+      document.getElementById('books-container').innerHTML = list.map(createBookCardHtml).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      updateFilterCounts();
+      renderBooks();
+    });
+  </script>
+  <script data-goatcounter="https://zion-library.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

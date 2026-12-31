@@ -25,6 +25,49 @@
 
 const NOTICES = [
   {
+    category: "알림",
+    pinned: false,
+    date: "2026.12.30",
+    title: "[2027년 1월 온라인 북큐레이션] 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감",
+    content: `
+      <div class="notice-detail-stack">
+        <article class="notice-card">
+          <p style="margin: 0 0 12px; word-break: keep-all;">
+            새해를 맞아 시온열린작은도서관 <strong>2027년 1월 온라인 북큐레이션</strong>을 오픈합니다.<br>
+            짧은 영상 대신 책장을 넘기며 차근차근 내 것으로 만드는 <strong>뜻밖의 스킬 도서 26권</strong>을 만나보세요!
+          </p>
+          <ul class="notice-list">
+            <li><strong>주제:</strong> 영상 말고 활자로 배웁니다 — 뜻밖의 스킬 도감 (스포츠·공예·예술·마술·암호·생존 등)</li>
+            <li><strong>구성:</strong> 일반·청소년 16권 / 어린이 10권 (총 26권)</li>
+            <li><strong>이용 방법:</strong> 각 도서의 검색 버튼으로 부천시립도서관 소장 현황 확인 및 상호대차 신청 가능</li>
+          </ul>
+          <div class="contact-buttons" style="margin-top: 14px;">
+            <a
+              href="./curations/2027_1.html"
+              class="btn-contact-primary"
+            >
+              🎲 1월 북큐레이션 보러가기 →
+            </a>
+            <button
+              type="button"
+              class="btn-contact-secondary"
+              onclick="activateTab('curation')"
+            >
+              📚 전체 큐레이션 보기
+            </button>
+          </div>
+          <div class="notice-poster-wrap">
+            <img
+              src="./img/curation_2027_01.jpg"
+              alt="2027년 1월 온라인 북큐레이션 - 영상 말고 활자로 배웁니다: 뜻밖의 스킬 도감"
+              class="notice-poster-img"
+            />
+          </div>
+        </article>
+      </div>
+    `
+  },
+  {
     category: "프로그램",
     pinned: false,
     date: "2026.12.23",
